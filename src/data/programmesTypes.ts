@@ -111,12 +111,14 @@ export const PROGRAMMES_TYPES: ProgrammeType[] = [
       ]),
     ],
   },
-  // Version courte du programme qui suit (2 déc. 2026) : pour commencer, sans les mouvements techniques. Même réserve avant le Play Store.
+  // Le programme d'une personne (la fiche de son coach, et une version courte pour commencer, 2 déc. 2026),
+  // livré tant que l'appli reste dans la famille : à retirer ou à refaire avant le Play Store, comme Recompo. Jamais proposé d'office.
+  // Seule la courte a un jour : la complète se lance quand elle veut (« Autre séance »).
   {
-    id: 'force_circuits_court',
-    nom: 'Force et circuits, version courte',
-    pour: 'Pour commencer · 1 séance par semaine, environ 35 min',
-    description: 'Quatre exercices de force en 2 séries, puis un circuit facile de 8 minutes. Le téléphone donne la suite.',
+    id: 'blanca',
+    nom: 'Programme pour Blanca',
+    pour: '1 séance par semaine · une courte, une complète au choix',
+    description: 'La courte : environ 35 min, le mercredi. La complète du coach, plus longue, quand tu veux. Le téléphone donne la suite.',
     sansCycle: true,
     seances: [
       {
@@ -144,17 +146,6 @@ export const PROGRAMMES_TYPES: ProgrammeType[] = [
           },
         ],
       },
-    ],
-  },
-  // Le programme d'une personne (la femme de l'auteur, fiche de son coach, 17 nov. 2026), livré tant que l'appli reste
-  // dans la famille : à retirer ou à refaire avant le Play Store, comme Recompo. Jamais proposé d'office.
-  {
-    id: 'force_circuits',
-    nom: 'Force et circuits',
-    pour: '1 séance par semaine · force, puis circuits',
-    description: 'Six exercices de force en 3 × 12, puis trois circuits chronométrés. Le téléphone donne la suite.',
-    sansCycle: true,
-    seances: [
       {
         ...seance('fc_a', 'Force et circuits', '', 3, [
           { ...exo('gainage', 15, s(4, 8, 8)), reposApres: 60 },
@@ -165,6 +156,7 @@ export const PROGRAMMES_TYPES: ProgrammeType[] = [
           exo('extension_corde', 60, s(3, 12, 12)),
           exo('elevation_laterale_halteres', 60, s(3, 12, 12)),
         ]),
+        jour: undefined,
         echauffement: ['mobilite_generale', 'chat_vache', 'bras_jambe', 'chevilles_cercles', 'hanches_fente'],
         circuits: [
           {
