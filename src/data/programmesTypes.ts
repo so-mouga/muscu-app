@@ -111,6 +111,41 @@ export const PROGRAMMES_TYPES: ProgrammeType[] = [
       ]),
     ],
   },
+  // Version courte du programme qui suit (2 déc. 2026) : pour commencer, sans les mouvements techniques. Même réserve avant le Play Store.
+  {
+    id: 'force_circuits_court',
+    nom: 'Force et circuits, version courte',
+    pour: 'Pour commencer · 1 séance par semaine, environ 35 min',
+    description: 'Quatre exercices de force en 2 séries, puis un circuit facile de 8 minutes. Le téléphone donne la suite.',
+    sansCycle: true,
+    seances: [
+      {
+        ...seance('fcc_a', 'Force et circuits, courte', '', 3, [
+          { ...exo('gainage', 15, s(3, 8, 8, 7)), reposApres: 60 },
+          exo('presse', 60, s(2, 10, 12, 7)),
+          exo('tirage_large', 60, s(2, 10, 12, 7)),
+          exo('extension_corde', 60, s(2, 10, 12, 7)),
+          exo('elevation_laterale_halteres', 60, s(2, 10, 12, 7)),
+        ]),
+        echauffement: ['mobilite_generale', 'chat_vache', 'bras_jambe', 'chevilles_cercles', 'hanches_fente'],
+        circuits: [
+          {
+            id: 'fcc_c1',
+            nom: 'Circuit',
+            type: 'minute',
+            minutes: 0,
+            tours: 2,
+            mouvements: [
+              { nom: 'Machine tranquille', detail: 'rameur ou vélo' },
+              { nom: '8 sit-ups', image: 'dessins/situps.jpg' },
+              { nom: 'Machine tranquille', detail: 'rameur ou vélo' },
+              { nom: '10 montées de genoux', image: 'dessins/genoux.jpg' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
   // Le programme d'une personne (la femme de l'auteur, fiche de son coach, 17 nov. 2026), livré tant que l'appli reste
   // dans la famille : à retirer ou à refaire avant le Play Store, comme Recompo. Jamais proposé d'office.
   {
