@@ -34,7 +34,7 @@ const liste: Exercice[] = [
   { id: 'super_row', image: dessin('super_row'), nom: 'Tirage horizontal prise large', muscle: 'dos', type: 'compose', mode: 'machine', pas: 2.5, suivreE1rm: true },
   { id: 'incline_machine', image: dessin('incline_machine'), nom: 'Développé incliné machine', muscle: 'pecs', secondaires: pousseeHaut, type: 'compose', mode: 'machine', pas: 5, suivreE1rm: true },
   { id: 'bras_tendus', image: dessin('bras_tendus'), nom: 'Tirage bras tendus poulie', muscle: 'dos', type: 'isolation', mode: 'machine', pas: 2.5, suivreE1rm: false },
-  { id: 'face_pull', nom: 'Face pull', muscle: 'epaule_arriere', secondaires: sec(['trapezes', 0.5]), type: 'isolation', mode: 'machine', pas: 2.5, suivreE1rm: false },
+  { id: 'face_pull', image: dessin('face_pull'), nom: 'Face pull', muscle: 'epaule_arriere', secondaires: sec(['trapezes', 0.5]), type: 'isolation', mode: 'machine', pas: 2.5, suivreE1rm: false },
   { id: 'elevation_machine', image: dessin('elevation_machine'), nom: 'Élévation latérale machine', muscle: 'epaule_laterale', type: 'isolation', mode: 'machine', pas: 2.5, suivreE1rm: false },
   { id: 'curl_araignee', image: dessin('curl_araignee'), nom: 'Curl araignée', muscle: 'biceps', type: 'isolation', mode: 'machine', pas: 2, suivreE1rm: false },
   { id: 'dips', nom: 'Dips penchés en avant', muscle: 'pecs', secondaires: pousseeHaut, type: 'compose', mode: 'poids_corps', pas: 2.5, suivreE1rm: true },
@@ -92,7 +92,7 @@ const liste: Exercice[] = [
   exo({ id: 'curl_halteres', nom: 'Curl haltères', muscle: 'biceps', type: 'isolation', mode: 'par_main' }),
   exo({ id: 'curl_marteau_halteres', nom: 'Curl marteau haltères', muscle: 'biceps', secondaires: sec(['avant_bras', 0.5]), type: 'isolation', mode: 'par_main' }),
   exo({ id: 'curl_incline', nom: 'Curl incliné haltères', muscle: 'biceps', type: 'isolation', mode: 'par_main' }),
-  exo({ id: 'curl_pupitre', nom: 'Curl pupitre', muscle: 'biceps', type: 'isolation', mode: 'machine' }),
+  exo({ id: 'curl_pupitre', image: dessin('curl_pupitre'), nom: 'Curl pupitre', muscle: 'biceps', type: 'isolation', mode: 'machine' }),
   exo({ id: 'curl_poulie_basse', nom: 'Curl poulie', muscle: 'biceps', type: 'isolation', mode: 'machine' }),
 
   // --- Triceps ---
@@ -133,7 +133,7 @@ const liste: Exercice[] = [
   // --- Abdos ---
   exo({ id: 'crunch', nom: 'Crunch', muscle: 'abdos', type: 'isolation', mode: 'poids_corps' }),
   exo({ id: 'crunch_poulie', image: dessin('crunch_poulie'), nom: 'Crunch poulie', muscle: 'abdos', type: 'isolation', mode: 'machine' }),
-  exo({ id: 'crunch_machine', nom: 'Crunch machine', muscle: 'abdos', type: 'isolation', mode: 'machine', pas: 5 }),
+  exo({ id: 'crunch_machine', image: dessin('crunch_machine'), nom: 'Crunch machine', muscle: 'abdos', type: 'isolation', mode: 'machine', pas: 5 }),
   exo({ id: 'gainage', image: dessin('planche'), nom: 'Gainage', muscle: 'abdos', type: 'isolation', mode: 'poids_corps', mesure: 'temps' }),
   exo({ id: 'gainage_lateral', nom: 'Gainage latéral', muscle: 'abdos', type: 'isolation', mode: 'poids_corps', mesure: 'temps' }),
 ]
