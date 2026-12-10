@@ -1,0 +1,33 @@
+DESSINS QUI MANQUENT POUR « BLANCA, 2 JOURS » (10 déc. 2026) — même style mannequin
+
+Méthode pour chaque image :
+1. Prompt commun + la phrase de l'exercice.
+2. Vérifier le geste (mains, angles, dos droit).
+3. Si un détail est faux : RETOUCHER l'image (garder mannequin, machine, lumière, cadrage ; changer seulement…), pas tout refaire.
+4. Enregistrer dans maquettes/essai-dessins/ sous le nom indiqué (l'identifiant de l'exercice), JPEG.
+Interdit : modifier src/, public/, android/, .claude/launch.json ; commiter ; pousser.
+
+=== PROMPT COMMUN (à mettre avant chaque phrase) ===
+3D render of a smooth matte medium-grey mannequin figure, simplified body with no muscle definition, no chest or abdominal detail, androgynous proportions, no face, no hair, no clothing. Realistic grey and black gym equipment. Pure white background (#FFFFFF) everywhere, soft even studio light, no floor shadow, no text, no logo. Landscape 3:2 framing, tight on the figure and the part of the machine it uses; the top of the machine may be cut off. The figure fills most of the height. Correct, safe exercise technique, side or three-quarter view chosen so the movement is clearly readable.
+
+=== SÉANCE A (mardi) ===
+dev_incline_halteres.jpg
+Exercise: incline dumbbell press on an adjustable bench set to about 30 degrees, seen from the side at three-quarter, back and head on the bench, feet flat on the floor, one dumbbell in each hand above the upper chest, arms almost straight, wrists stacked over the elbows.
+
+=== SÉANCE B (jeudi) ===
+rdl_halteres.jpg
+Exercise: Romanian deadlift with two dumbbells, standing, seen from the side, hips pushed far back, back flat, knees slightly bent, dumbbells close to the front of the legs just below the knees, head in line with the spine.
+
+face_pull.jpg
+Exercise: face pull with a rope on a cable pulley set at head height, standing facing the machine, seen from the side at three-quarter, rope pulled toward the forehead, hands apart beside the ears, elbows high and wide, torso upright.
+
+curl_pupitre.jpg
+Exercise: seated biceps curl machine (preacher curl machine with a weight stack), seen from the side, upper arms resting flat on the angled pad, hands on the handles, elbows bent to about 90 degrees, back straight.
+
+crunch_machine.jpg
+Exercise: seated abdominal crunch machine with a weight stack, seen from the side, hands on the handles beside the shoulders, feet under the rollers, torso curled forward, back rounded, hips staying on the seat.
+
+=== FACULTATIF ===
+presse.jpg existe déjà, mais en presse inclinée à 45°. Celle de sa salle est une presse horizontale assise (Salter, pile de charges) :
+Exercise: seated horizontal leg press machine with a weight stack, seen from the side, back against the reclined backrest, hands on the side handles, feet shoulder-width on the vertical footplate, knees bent to about 90 degrees.
+(Si on la remplace, elle change pour tout le monde : à décider.)

@@ -111,92 +111,39 @@ export const PROGRAMMES_TYPES: ProgrammeType[] = [
       ]),
     ],
   },
-  // Le programme d'une personne (la fiche de son coach, et une version courte pour commencer, 2 déc. 2026),
-  // livré tant que l'appli reste dans la famille : à retirer ou à refaire avant le Play Store, comme Recompo. Jamais proposé d'office.
-  // Seule la courte a un jour : la complète se lance quand elle veut (« Autre séance »).
+  // Le programme d'une personne (Blanca, revu avec elle le 9 déc. 2026 : 50 min, mardi et jeudi, pas de cardio car elle fait
+  // du padel deux fois par semaine et marche ; priorités : le dos, les bras, perdre du gras ; seule à la salle ; matériel vu sur ses photos : presse, station à poulies, haltères, bancs, curl guidé, machine à abdos).
+  // Livré tant que l'appli reste dans la famille : à retirer ou à refaire avant le Play Store, comme Recompo. Jamais proposé d'office.
   {
     id: 'blanca',
-    nom: 'Programme pour Blanca',
-    pour: '1 séance par semaine · une courte, une complète au choix',
-    description: 'La courte : environ 35 min, le mercredi. La complète du coach, plus longue, quand tu veux. Le téléphone donne la suite.',
+    nom: 'Blanca, 2 jours',
+    pour: '2 séances par semaine · environ 50 min',
+    description: 'Le dos dans les deux séances, les bras et tout le corps, aux poulies, aux haltères et à la presse. Sans cardio : le padel et la marche s’en chargent.',
     sansCycle: true,
     seances: [
       {
-        ...seance('fcc_a', 'Force et circuits, courte', '', 3, [
-          { ...exo('gainage', 15, s(3, 8, 8, 7)), reposApres: 60 },
-          exo('presse', 60, s(2, 10, 12, 7)),
-          exo('tirage_large', 60, s(2, 10, 12, 7)),
-          exo('extension_corde', 60, s(2, 10, 12, 7)),
-          exo('elevation_laterale_halteres', 60, s(2, 10, 12, 7)),
+        ...seance('bl_a', 'Blanca A', '', 2, [
+          exo('presse', 90, s(3, 10, 15, 7)),
+          exo('tirage_large', 90, s(3, 10, 15, 7)),
+          exo('tirage_horizontal', 90, s(3, 10, 15, 7)),
+          exo('dev_incline_halteres', 90, s(3, 10, 15, 7)),
+          exo('elevation_laterale_halteres', 60, s(2, 12, 15, 7)),
+          exo('extension_corde', 60, s(2, 12, 15, 7)),
+          exo('gainage', 45, s(3, 30, 30, 7)),
         ]),
-        echauffement: ['mobilite_generale', 'chat_vache', 'bras_jambe', 'chevilles_cercles', 'hanches_fente'],
-        circuits: [
-          {
-            id: 'fcc_c1',
-            nom: 'Circuit',
-            type: 'minute',
-            minutes: 0,
-            tours: 2,
-            mouvements: [
-              { nom: 'Machine tranquille', detail: 'rameur ou vélo' },
-              { nom: '8 sit-ups', image: 'dessins/situps.jpg' },
-              { nom: 'Machine tranquille', detail: 'rameur ou vélo' },
-              { nom: '10 montées de genoux', image: 'dessins/genoux.jpg' },
-            ],
-          },
-        ],
+        echauffement: ['mobilite_generale', 'chat_vache', 'bras_jambe', 'hanches_fente'],
       },
       {
-        ...seance('fc_a', 'Force et circuits', '', 3, [
-          { ...exo('gainage', 15, s(4, 8, 8)), reposApres: 60 },
-          exo('tirage_large', 60, s(3, 12, 12)),
-          exo('tirage_horizontal', 60, s(3, 12, 12)),
-          exo('extension_jambes', 60, s(3, 12, 12)),
-          exo('presse', 60, s(3, 12, 12)),
-          exo('extension_corde', 60, s(3, 12, 12)),
-          exo('elevation_laterale_halteres', 60, s(3, 12, 12)),
+        ...seance('bl_b', 'Blanca B', '', 4, [
+          { ...exo('rdl_halteres', 90, s(3, 10, 12, 7)), note: 'Haltères légers, dos droit. Demande au coach de te montrer le geste la première fois.' },
+          exo('tirage_horizontal', 90, s(3, 10, 15, 7)),
+          exo('tirage_large', 90, s(3, 10, 15, 7)),
+          exo('face_pull', 60, s(2, 12, 15, 7)),
+          { ...exo('curl_pupitre', 60, s(2, 10, 15, 7)), note: 'À la machine guidée.' },
+          exo('extension_corde', 60, s(2, 12, 15, 7)),
+          exo('crunch_machine', 60, s(2, 12, 15, 7)),
         ]),
-        jour: undefined,
-        echauffement: ['mobilite_generale', 'chat_vache', 'bras_jambe', 'chevilles_cercles', 'hanches_fente'],
-        circuits: [
-          {
-            id: 'fc_c1',
-            nom: 'Circuit 1',
-            type: 'duree',
-            minutes: 12,
-            tours: 1,
-            mouvements: [
-              { nom: '12 thrusters', detail: 'haltères', image: 'dessins/thrusters.jpg' },
-              { nom: '12 soulevés de terre + curl', detail: 'haltères', image: 'dessins/souleve.jpg' },
-              { nom: '12 sit-ups', image: 'dessins/situps.jpg' },
-            ],
-          },
-          {
-            id: 'fc_c2',
-            nom: 'Circuit 2',
-            type: 'duree',
-            minutes: 12,
-            tours: 1,
-            mouvements: [
-              { nom: '12 kettlebell swings', image: 'dessins/swings.jpg' },
-              { nom: '12 squats + tirage menton', detail: 'kettlebell', image: 'dessins/menton.jpg' },
-              { nom: '12 montées de genoux', image: 'dessins/genoux.jpg' },
-            ],
-          },
-          {
-            id: 'fc_c3',
-            nom: 'Circuit 3',
-            type: 'minute',
-            minutes: 0,
-            tours: 3,
-            mouvements: [
-              { nom: 'Machine : 8 à 10 kcal', detail: 'rameur, vélo ou skierg' },
-              { nom: '12 sit-ups', image: 'dessins/situps.jpg' },
-              { nom: 'Machine : 8 à 10 kcal', detail: 'rameur, vélo ou skierg' },
-              { nom: '10 montées de genoux', image: 'dessins/genoux.jpg' },
-            ],
-          },
-        ],
+        echauffement: ['mobilite_generale', 'chat_vache', 'bras_jambe', 'hanches_fente'],
       },
     ],
   },

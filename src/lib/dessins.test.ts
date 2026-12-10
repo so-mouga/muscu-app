@@ -27,6 +27,5 @@ describe('dessins', () => {
     expect(liste.length).toBe(new Set(liste).size)
     for (const e of Object.values(EXERCICES)) if (e.image) expect(liste).toContain(e.image)
     expect(liste.some((s) => s.endsWith('dessins/chat.jpg'))).toBe(true)
-    expect(liste.some((s) => s.endsWith('dessins/thrusters.jpg'))).toBe(true)
   })
 })

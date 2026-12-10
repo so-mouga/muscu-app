@@ -131,9 +131,10 @@ Depuis le 11 nov. 2026, cet écran n'a plus de menu « Avancé » : si un point 
 - Tout s'enregistre sans bouton : ferme par « Terminer », un appui à côté ou le retour, rouvre, tout est là. Ouvrir puis fermer sans rien changer ne doit rien modifier (pas de carte de cycle qui apparaît).
 - En séance, à la saisie : « Effort » avec la même étiquette « RPE », et tout tient toujours sans défiler.
 
-### 4 ter. Circuits et dessins (programme tout prêt « Programme pour Blanca », séance « Force et circuits »)
+### 4 ter. Circuits, dessins et programme « Blanca, 2 jours »
 
-- Programme → Changer de programme → Tout prêts : « Programme pour Blanca » en dernier, avec deux séances : « Force et circuits, courte » le mercredi (environ 35 min, un seul circuit de 8 min) et « Force et circuits » sans jour ; un seul bouton « Prendre ce programme » (pas de cycle lancé, pas de « Sur 6 semaines »). Au démarrage, il n'est jamais proposé d'office ; on le trouve par « J'ai déjà mon programme ».
+- Programme → Changer de programme → Tout prêts : « Blanca, 2 jours » en dernier, deux séances (Blanca A le mardi, Blanca B le jeudi, environ 45 min, 7 exercices chacune, effort 7/10), sans cycle : un seul bouton « Prendre ce programme ». Au démarrage, il n'est jamais proposé d'office ; on le trouve par « J'ai déjà mon programme ». Sur Blanca B, la note du soulevé de terre roumain (« demande au coach… ») s'affiche en séance.
+- Aucun programme tout prêt n'a de circuit : pour tester les circuits, Programme → une séance → « + Ajouter un circuit » (un sur une durée de 2 min, un minute par minute), puis la lancer.
 - « Voir » : après les exercices, une carte par circuit (nom, « 12 min · 3 mouvements » ou « minute par minute · 3 fois 4 min », chaque mouvement avec son dessin).
 - En séance : l'échauffement montre un dessin sur quatre mouvements ; sur un exercice de cette séance, le dessin est en grand avant la première série, puis en petit à côté du nom ; un appui l'agrandit. « Valider » reste à l'écran sans défiler.
 - Après la dernière série : pas de repos, pas de « Séance faite. », l'en-tête dit « Reste 3 circuits » et l'écran « Circuit 1 » propose « Lancer les 12 min » et « Passer ce circuit ».

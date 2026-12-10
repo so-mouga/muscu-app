@@ -7,8 +7,7 @@ describe('programmes tout prêts', () => {
   it('exercices existants, un jour par séance, charges à calibrer', () => {
     for (const t of PROGRAMMES_TYPES)
       for (const m of t.seances) {
-        // « Programme pour Blanca » : la séance complète est sans jour, lancée quand elle veut.
-        if (m.id !== 'fc_a') expect(m.jour).toBeGreaterThan(0)
+        expect(m.jour).toBeGreaterThan(0)
         for (const e of m.exercices) {
           expect(EXERCICES[e.exoId], `${t.id} : ${e.exoId}`).toBeDefined()
           expect(e.charge).toBeNull()
