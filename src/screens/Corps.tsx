@@ -7,7 +7,7 @@ import Courbe from '../components/Courbe'
 import { FenetreJour } from '../components/JournalMatin'
 import SilhouetteMesures from '../components/SilhouetteMesures'
 import { clesDe, CONSEILS_MESURE, MESURES, nomCle, PRINCIPALES, type DefMesure } from '../data/mesures'
-import { db } from '../db'
+import { datesPhotos, db, photosDes } from '../db'
 import { dateCourte, dateISO, kg, milliers } from '../lib/calc'
 import { useRetour } from '../lib/nav'
 import { paireDepart, poseCommune } from '../lib/photos'
@@ -111,11 +111,11 @@ function AccueilCorps({ catalogue, onPage }: { catalogue: Catalogue; onPage: (p:
   // Photos : seulement celles du début de la phase et les dernières (elles sont lourdes).
   const photos = useLiveQuery(
     async () => {
-      const dates = (await db.photos.orderBy('date').uniqueKeys()) as string[]
+      const dates = await datesPhotos()
       if (!dates.length) return { depart: undefined, derniere: undefined, duDebut: false, liste: [] as PhotoCorps[] }
       const { depart, derniere, duDebut } = paireDepart(dates, enCours?.debut)
       if (!derniere) return { depart: undefined, derniere: undefined, duDebut: false, liste: [] as PhotoCorps[] }
-      return { depart, derniere, duDebut: !!duDebut, liste: await db.photos.where('date').anyOf([derniere, depart ?? derniere]).toArray() }
+      return { depart, derniere, duDebut: !!duDebut, liste: await photosDes([derniere, depart]) }
     },
     [enCours?.debut],
     { depart: undefined, derniere: undefined, duDebut: false, liste: [] as PhotoCorps[] }

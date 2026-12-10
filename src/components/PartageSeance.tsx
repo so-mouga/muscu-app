@@ -6,7 +6,7 @@ import { dateISO } from '../lib/calc'
 import { useRetour } from '../lib/nav'
 import { partagerTexte } from '../lib/partage'
 import { texteSeance } from '../lib/partageSeance'
-import type { Reglage, Seance } from '../types'
+import type { JourJournal, Reglage, Seance } from '../types'
 import { informer } from './Dialogues'
 import { useMouvements } from './Echauffement'
 import Interrupteur from './Interrupteur'
@@ -20,7 +20,7 @@ export default function PartageSeance({ seance, avant, reglages, catalogue, onFe
   const cycle = useLiveQuery(async () => (seance.cycleId ? await db.cycles.get(seance.cycleId) : undefined), [seance.cycleId])
   const veille = new Date(seance.date + 'T12:00:00')
   veille.setDate(veille.getDate() - 1)
-  const journal = useLiveQuery(() => db.journal.where('date').anyOf([dateISO(veille), seance.date]).toArray(), [seance.date])
+  const journal = useLiveQuery(() => db.journal.bulkGet([dateISO(veille), seance.date]).then((t) => t.filter((j): j is JourJournal => !!j)), [seance.date])
   const activites = useLiveQuery(() => db.activites.where('date').equals(dateISO(veille)).toArray(), [seance.date])
   useRetour(true, onFermer)
   const texte = texteSeance(seance, { exo: (id) => exoAvecReglages(catalogue.exo(id), reglages), avant, objectifs: catalogue.objectifs, cycle, mouvements, journal, activites }, avecAvant)

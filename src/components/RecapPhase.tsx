@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { ChevronRight } from 'lucide-react'
 import type { Catalogue } from '../catalogue'
 import { clesDe, MESURES, nomCle, PRINCIPALES } from '../data/mesures'
-import { db } from '../db'
+import { datesPhotos, db, nbPhotosDes, photosDes } from '../db'
 import { dateISO, kg } from '../lib/calc'
 import { useRetour } from '../lib/nav'
 import { ecartCourt, nomVise, periodes, type PeriodePhase } from '../lib/objectifs'
@@ -38,12 +38,12 @@ export default function RecapPhase({ catalogue, debut, onRetour, onSuite }: { ca
   const fin = p ? finRecap(p, aujourdhui) : aujourdhui
   const pesees = useLiveQuery(() => db.pesees.toArray(), [], [])
   const mesures = useLiveQuery(() => db.mesures.toArray(), [], [])
-  const seances = useLiveQuery(() => db.seances.where('date').between(debut, fin, true, true).filter((s) => !s.enCours).count(), [debut, fin], 0)
+  const seances = useLiveQuery(() => db.seances.where('date').between(debut, fin, true, true).toArray().then((t) => t.filter((s) => !s.enCours).length), [debut, fin], 0)
   // Les photos sont lourdes : les dates d'abord, les images du début et de la fin seulement.
-  const dates = useLiveQuery(async () => datesPhotosPhase((await db.photos.orderBy('date').uniqueKeys()) as string[], debut, fin), [debut, fin], [] as string[])
-  const nbPhotos = useLiveQuery(() => (dates.length ? db.photos.where('date').anyOf(dates).count() : 0), [dates.join()], 0)
+  const dates = useLiveQuery(async () => datesPhotosPhase(await datesPhotos(), debut, fin), [debut, fin], [] as string[])
+  const nbPhotos = useLiveQuery(() => nbPhotosDes(dates), [dates.join()], 0)
   const bouts = dates.length >= 2 ? [dates[0], dates[dates.length - 1]] : []
-  const photos = useLiveQuery(() => (bouts.length ? db.photos.where('date').anyOf(bouts).toArray() : []), [bouts.join()], [] as PhotoCorps[])
+  const photos = useLiveQuery(() => photosDes(bouts), [bouts.join()], [] as PhotoCorps[])
   const [ouverte, setOuverte] = useState<string | null>(null)
   const [voirAutres, setVoirAutres] = useState(false)
   const [voirPhotos, setVoirPhotos] = useState(false)
@@ -169,7 +169,7 @@ export default function RecapPhase({ catalogue, debut, onRetour, onSuite }: { ca
 
 /** Toutes les photos d'une phase, par date : elles ne se chargent qu'ici. */
 function PhotosPhase({ dates, titre, onFermer }: { dates: string[]; titre: string; onFermer: () => void }) {
-  const photos = useLiveQuery(() => db.photos.where('date').anyOf(dates).toArray(), [dates.join()], [] as PhotoCorps[])
+  const photos = useLiveQuery(() => photosDes(dates), [dates.join()], [] as PhotoCorps[])
   const [plein, setPlein] = useState<{ dates: string[]; pose?: PhotoCorps['pose'] } | null>(null)
   useRetour(!plein, onFermer)
   return (

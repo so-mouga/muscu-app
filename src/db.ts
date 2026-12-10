@@ -124,3 +124,37 @@ export async function demanderStockagePersistant() {
     /* non disponible */
   }
 }
+
+// Photos lues sans curseur (`uniqueKeys`, `anyOf`, `filter` en ouvrent un) : Safari sur iPhone en rate parfois l'ouverture,
+// « Unable to open cursor », et l'appli affichait « Oups » (vu le 10 déc. 2026 en ouvrant le Journal). Les photos sont lourdes :
+// on lit les clés (`primaryKeys`, sans curseur), puis une seule photo pour connaître sa date.
+
+/** Date de la photo la plus récente, ou de la plus récente avant `avant`. */
+export async function dernierePhotoDate(avant?: string): Promise<string | undefined> {
+  const ids = await (avant ? db.photos.where('date').below(avant) : db.photos.orderBy('date')).primaryKeys()
+  const id = ids.at(-1)
+  return id ? (await db.photos.get(id))?.date : undefined
+}
+
+/** Toutes les dates où il y a des photos, triées : une photo lue par jour photographié. */
+export async function datesPhotos(): Promise<string[]> {
+  const dates: string[] = []
+  for (;;) {
+    const derniere = dates.at(-1)
+    const [id] = await (derniere ? db.photos.where('date').above(derniere) : db.photos.orderBy('date')).limit(1).primaryKeys()
+    const date = id ? (await db.photos.get(id))?.date : undefined
+    if (!date) return dates
+    dates.push(date)
+  }
+}
+
+/** Les photos de ces jours. */
+export async function photosDes(dates: (string | undefined)[]): Promise<PhotoCorps[]> {
+  const jours = [...new Set(dates.filter((d): d is string => !!d))]
+  return (await Promise.all(jours.map((d) => db.photos.where('date').equals(d).toArray()))).flat()
+}
+
+/** Nombre de photos de ces jours. */
+export async function nbPhotosDes(dates: string[]): Promise<number> {
+  return (await Promise.all([...new Set(dates)].map((d) => db.photos.where('date').equals(d).count()))).reduce((a, b) => a + b, 0)
+}

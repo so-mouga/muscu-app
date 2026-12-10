@@ -252,7 +252,7 @@ function GererPhotos({ date, photos, onFermer }: { date: string; photos: PhotoCo
     if (deja.length && !(await confirmer(`Il y a déjà des photos le ${dateCourte(nouvelle)} pour les mêmes poses : elles seront remplacées.`, { titre: 'Changer la date ?', oui: 'Remplacer' }))) return
     await db.transaction('rw', db.photos, async () => {
       await db.photos.bulkDelete(deja.map((p) => p.id))
-      await db.photos.where('date').equals(date).modify({ date: nouvelle })
+      await db.photos.bulkPut((await db.photos.where('date').equals(date).toArray()).map((p) => ({ ...p, date: nouvelle })))
     })
     onFermer()
   }

@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
 import { Check, ChevronRight, CloudUpload, Download, Info, Moon, RefreshCw, Ruler, SlidersHorizontal, Target, X, Zap } from 'lucide-react'
 import type { Catalogue, EntreePlanning } from '../catalogue'
-import { db, dernierPoids, exoAvecReglages, historiqueDe, setReglage, uid } from '../db'
+import { db, dernierePhotoDate, dernierPoids, exoAvecReglages, historiqueDe, setReglage, uid } from '../db'
 import { chargeQte, dateISO, duree, dureeEstimee, dureeSeanceEffective, dureeTexte, estDure, jourSemaine, lundi, minutes } from '../lib/calc'
 import { sousTitrePerso, sousTitreSeance } from '../lib/programme'
 import { creneauxFaits, creneauxRates } from '../lib/historique'
@@ -150,7 +150,7 @@ export default function Accueil({
   })
   const derniereMesure = useLiveQuery(() => db.mesures.orderBy('date').toArray().then((t) => t.at(-1)), [])
   // Dernière mesure et dernière photo ; null pendant le chargement, pour ne pas demander des repères déjà pris.
-  const dernieresPrises = useLiveQuery(async () => ({ mesure: (await db.mesures.orderBy('date').toArray().then((t) => t.at(-1)))?.date, photo: ((await db.photos.orderBy('date').uniqueKeys().catch(() => [])) as string[]).at(-1) }), [], null)
+  const dernieresPrises = useLiveQuery(async () => ({ mesure: (await db.mesures.orderBy('date').toArray().then((t) => t.at(-1)))?.date, photo: await dernierePhotoDate().catch(() => undefined) }), [], null)
   // Rappels masqués par l'utilisateur : réapparaissent au bout d'une semaine.
   const [masques, setMasques] = useState<Record<string, number>>(() => {
     try {

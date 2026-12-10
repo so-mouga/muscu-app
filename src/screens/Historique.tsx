@@ -9,7 +9,7 @@ import RecapExos, { ResumeSeance } from '../components/RecapSeance'
 import PartageSeance from '../components/PartageSeance'
 import ProchaineFois from '../components/ProchaineFois'
 import CircuitsFaits from '../components/CircuitsFaits'
-import { db, exoAvecReglages } from '../db'
+import { db, dernierePhotoDate, exoAvecReglages, photosDes } from '../db'
 import { dateISO, duree, estDure, kg, sensationSeance, milliers } from '../lib/calc'
 import { dureeReelle, mieuxParSeance, recordsParSeance } from '../lib/historique'
 import { useRetour } from '../lib/nav'
@@ -86,9 +86,9 @@ export default function Historique({ catalogue, detail, onDetail, vue, onVue, on
   // Chargées à la demande : elles sont lourdes.
   const photosJour = useLiveQuery(
     async () => {
-      const dates = (await db.photos.orderBy('date').uniqueKeys()) as string[]
-      const derniere = dates[dates.length - 1] === jourChoisi ? dates.filter((d) => d < jourChoisi).pop() : dates[dates.length - 1]
-      return { derniere, liste: await db.photos.where('date').anyOf([jourChoisi, derniere ?? jourChoisi]).toArray() }
+      const plusRecente = await dernierePhotoDate()
+      const derniere = plusRecente === jourChoisi ? await dernierePhotoDate(jourChoisi) : plusRecente
+      return { derniere, liste: await photosDes([jourChoisi, derniere]) }
     },
     [jourChoisi],
     { derniere: undefined, liste: [] as PhotoCorps[] },
