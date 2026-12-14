@@ -10,9 +10,9 @@ test('séance : valider, corriger une série, enregistrer, tout est là après r
   const erreurs = suivreErreurs(p)
   await p.goto('/')
   await premierProgramme(p)
-  // Si c'est un jour d'entraînement (comme lundi), l'accueil affiche « Démarrer ». Si c'est repos, « Voir la séance ».
+  // Si c'est un jour d'entraînement (comme lundi), l'accueil affiche « Démarrer ». Si c'est repos, « Faire … aujourd'hui ».
   const btnDemarrer = p.getByRole('button', { name: 'Démarrer', exact: true })
-  const btnVoirRepos = p.getByRole('button', { name: 'Voir la séance' })
+  const btnVoirRepos = p.getByRole('button', { name: /^Faire .* aujourd’hui$/ })
   await expect(btnDemarrer.or(btnVoirRepos)).toBeVisible()
   if (await btnDemarrer.isVisible()) {
     await btnDemarrer.click()
@@ -43,6 +43,7 @@ test('séance : valider, corriger une série, enregistrer, tout est là après r
       .getByRole('button', { name: 'Démarrer', exact: true })
       .or(p.getByRole('button', { name: /Démarrer une séance/ }))
       .or(p.getByRole('button', { name: 'Voir la séance' }))
+      .or(p.getByRole('button', { name: /^Faire .* aujourd’hui$/ }))
       .first()
   ).toBeVisible()
 

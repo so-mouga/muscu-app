@@ -1,5 +1,6 @@
 import { construireCatalogue, ID_PROGRAMME_DEFAUT, sansConseilsVolume } from './catalogue'
 import { ANCIENS_NOMS, EXERCICES, texteRecherche } from './data/exercices'
+import { lundi } from './lib/calc'
 import { nouveauCycle } from './lib/cycle'
 
 describe('programmes', () => {
@@ -49,7 +50,8 @@ describe('cycle en cours', () => {
   it('le planning suit la copie du cycle, pas la séance modifiée ensuite', () => {
     const base = construireCatalogue([], [], [], undefined)
     const m = base.planning[0].modele
-    const cycle = nouveauCycle('c', base.actif, base.modele, '2026-11-02')
+    // Un cycle en cours aujourd'hui : avec une date fixe, il finissait au bout de 6 semaines et le test échouait (14 déc. 2026).
+    const cycle = nouveauCycle('c', base.actif, base.modele, lundi())
     const modifiee = { ...m, nom: 'Modifiée', exercices: [] }
     const c = construireCatalogue([modifiee], [], [], undefined, cycle)
     expect(c.planning[0].modele.nom).toBe(m.nom)

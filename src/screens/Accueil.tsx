@@ -521,14 +521,16 @@ export default function Accueil({
    * La séance qui vient, quand il n'y a rien à lancer aujourd'hui : une ligne et « Voir la séance », à la place de « Démarrer ».
    * Ni ses exercices ni sa durée (retour de l'utilisateur : la séance de vendredi prenait la moitié de l'écran mercredi soir).
    */
-  const blocSuite = (e: EntreePlanning) => (
+  // Un jour de repos, on peut faire la prochaine séance dès aujourd'hui, en un appui (déc. 2026 : un lundi, sa séance prévue le mardi,
+  // quelqu'un est allé la chercher dans Programme, où on ne peut pas la faire). Bouton neutre : pas d'orange plein un jour de repos.
+  const blocSuite = (e: EntreePlanning, aujourdhui = false) => (
     <>
       <div className="seance-jour-ensuite">
         Ensuite, {e.jour === (jour % 7) + 1 ? 'demain' : NOMS_JOURS[e.jour!]} : <strong>{e.modele.nom}</strong>
       </div>
       <div className="seance-jour-actions">
         <button type="button" className="btn" onClick={() => (e.modele.exercices.length ? voir(e.modele) : onAjouterExercices(e.modele.id))}>
-          {e.modele.exercices.length ? 'Voir la séance' : 'Ajouter des exercices'}
+          {!e.modele.exercices.length ? 'Ajouter des exercices' : !aujourdhui ? 'Voir la séance' : e.modele.nom.length <= 16 ? `Faire ${e.modele.nom} aujourd’hui` : 'Faire cette séance aujourd’hui'}
         </button>
       </div>
     </>
@@ -732,11 +734,11 @@ export default function Accueil({
                   Repos
                 </span>
                 <button type="button" className="seance-jour-lien" onClick={() => setChoix(true)}>
-                  Faire une séance ›
+                  Autre séance ›
                 </button>
               </div>
               <div className="seance-jour-espace" />
-              {blocSuite(proposee)}
+              {blocSuite(proposee, true)}
             </>
           ) : (
             /* Programme sans jours : rien de prévu, mais on peut toujours lancer une séance. */

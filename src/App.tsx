@@ -188,6 +188,16 @@ export default function App() {
       />
     )
 
+  // « Faire cette séance » depuis Programme : l'Accueil s'ouvre sur « Voir » (il relit `retourSeance` en arrivant), puis « Démarrer ».
+  const faireSeance = (id: string) => {
+    try {
+      localStorage.setItem('retourSeance', JSON.stringify({ apercu: id }))
+    } catch {
+      /* stockage indisponible */
+    }
+    setOnglet('accueil')
+  }
+
   return (
     <>
       <div key={reglages ? 'reglages' : onglet} className={revientDeSeance.current || changeOnglet.current ? 'fondu-entree' : undefined}>
@@ -223,7 +233,7 @@ export default function App() {
           />
         )}
         {!reglages && onglet === 'corps' && <Corps catalogue={catalogue} page={pageCorps} onPage={(p) => transition(() => setPageCorps(p), p ? 'avant' : 'arriere')} />}
-        {!reglages && onglet === 'seances' && <Seances catalogue={catalogue} onChoisirProgramme={() => setDemarrageOuvert('programme')} creer={creerProgramme} onCreerOuvert={() => setCreerProgramme(false)} seanceAOuvrir={seanceAOuvrir} onSeanceOuverte={() => setSeanceAOuvrir(null)} onBilanCycle={ouvrirBilanCycle} onSeance={(id) => setDetail(id, 'seances')} />}
+        {!reglages && onglet === 'seances' && <Seances catalogue={catalogue} onChoisirProgramme={() => setDemarrageOuvert('programme')} creer={creerProgramme} onCreerOuvert={() => setCreerProgramme(false)} seanceAOuvrir={seanceAOuvrir} onSeanceOuverte={() => setSeanceAOuvrir(null)} onBilanCycle={ouvrirBilanCycle} onSeance={(id) => setDetail(id, 'seances')} onFaire={faireSeance} />}
       </div>
       <nav className="onglets">
         {ONGLETS.map(([id, nom]) => (

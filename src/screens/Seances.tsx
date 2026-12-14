@@ -84,7 +84,7 @@ const programmeVivant = (catalogue: Catalogue, p: Programme) => catalogue.progra
 /** Une séance ouverte depuis la page du cycle : au retour, on y revient. */
 let retourCycle = false
 
-export default function Seances({ catalogue, onChoisirProgramme, creer, onCreerOuvert, seanceAOuvrir, onSeanceOuverte, onBilanCycle, onSeance }: { catalogue: Catalogue; onChoisirProgramme: () => void; /** Ouvre le Bilan sur la période du cycle. */ onBilanCycle: () => void; /** Ouvre le détail d'une séance faite. */ onSeance: (id: string) => void; /** Ouvre tout de suite un nouveau programme (« Créer le mien » du démarrage). */ creer?: boolean; onCreerOuvert?: () => void; /** Séance à ouvrir tout de suite (séance vide, depuis l'Accueil). */ seanceAOuvrir?: string | null; onSeanceOuverte?: () => void }) {
+export default function Seances({ catalogue, onChoisirProgramme, creer, onCreerOuvert, seanceAOuvrir, onSeanceOuverte, onBilanCycle, onSeance, onFaire }: { catalogue: Catalogue; onChoisirProgramme: () => void; /** « Faire cette séance » : ouvre « Voir » sur l'Accueil. */ onFaire: (id: string) => void; /** Ouvre le Bilan sur la période du cycle. */ onBilanCycle: () => void; /** Ouvre le détail d'une séance faite. */ onSeance: (id: string) => void; /** Ouvre tout de suite un nouveau programme (« Créer le mien » du démarrage). */ creer?: boolean; onCreerOuvert?: () => void; /** Séance à ouvrir tout de suite (séance vide, depuis l'Accueil). */ seanceAOuvrir?: string | null; onSeanceOuverte?: () => void }) {
   const [pile, setPile] = useState<Vue[]>(() => {
     const r = retourCycle
     retourCycle = false
@@ -142,10 +142,7 @@ export default function Seances({ catalogue, onChoisirProgramme, creer, onCreerO
 
   if (vue?.type === 'seance')
     return (
-      <>
-        <AvisCycle catalogue={catalogue} seanceId={vue.m.id} />
-        <Editeur key={vue.m.id} catalogue={catalogue} terminees={terminees} initial={vue.m} nouvelle={vue.nouvelle} entree={vue.entree} choisirExos={!!vue.choisirExos} onFermer={() => fermer()} />
-      </>
+      <Editeur key={vue.m.id} catalogue={catalogue} terminees={terminees} initial={vue.m} nouvelle={vue.nouvelle} entree={vue.entree} choisirExos={!!vue.choisirExos} onFermer={() => fermer()} onFaire={onFaire} />
     )
   if (vue?.type === 'cycle' && catalogue.cycle) return <VueCycle catalogue={catalogue} cycle={catalogue.cycle} onFermer={fermer} onBilan={onBilanCycle} onSeance={(id) => ((retourCycle = true), onSeance(id))} />
   if (vue?.type === 'volume') return <PageVolume catalogue={catalogue} p={programmeVivant(catalogue, vue.p)} onFermer={fermer} />
@@ -795,6 +792,7 @@ function Editeur({
   entree,
   choisirExos,
   onFermer,
+  onFaire,
 }: {
   catalogue: Catalogue
   terminees: Seance[] | undefined
@@ -805,6 +803,8 @@ function Editeur({
   /** Séance à peine créée : on ouvre tout de suite le choix des exercices. */
   choisirExos: boolean
   onFermer: () => void
+  /** Ouvre « Voir » sur l'Accueil, pour faire la séance (on n'y note rien ici). */
+  onFaire: (id: string) => void
 }) {
   const [m, setM] = useState(initial)
   const habituelle = terminees && dureeHabituelle(m.id, terminees)
@@ -1035,6 +1035,18 @@ function Editeur({
         <div className="faible" style={{ color: 'var(--alerte)', marginBottom: 'var(--e3)' }}>
           {finisseurs} finisseurs dans la même séance : c’est beaucoup, la qualité des dernières séries risque d’en pâtir.
         </div>
+      )}
+
+      {/* Ici, on règle la séance : on n'y note rien. Deux fois, quelqu'un est venu la faire depuis cet écran (déc. 2026) : le bouton mène à « Voir », puis « Démarrer ». */}
+      {m.exercices.length > 0 ? (
+        <div className="barre-faire">
+          <AvisCycle catalogue={catalogue} seanceId={m.id} enLigne />
+          <button type="button" className="btn primaire plein" onClick={() => void (modifie ? ecrire() : Promise.resolve()).then(() => onFaire(m.id))}>
+            Faire cette séance
+          </button>
+        </div>
+      ) : (
+        <AvisCycle catalogue={catalogue} seanceId={m.id} />
       )}
 
       {plus && (

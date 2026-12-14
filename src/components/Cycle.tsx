@@ -25,11 +25,11 @@ const debutSemaine = (iso: string) => dateCourte(iso).replace(/^\S+ /, '')
 export { Aide, LigneAide } from './Aide'
 
 /** Dans l'écran d'une séance du cycle en cours : ce qu'on y change vaut aussi pour les semaines qui restent (`suivreProgramme`). */
-export function AvisCycle({ catalogue, seanceId }: { catalogue: Catalogue; seanceId: string }) {
+export function AvisCycle({ catalogue, seanceId, enLigne }: { catalogue: Catalogue; seanceId: string; /** Dans la barre du bas de l'écran (au-dessus de « Faire cette séance »), plus en bandeau fixe. */ enLigne?: boolean }) {
   const { cycle } = catalogue
   if (!cycle || etatCycle(cycle).fini || !cycle.programme.seances.some((e) => e.modeleId === seanceId)) return null
   return (
-    <div className="avis-cycle fixe" role="status">
+    <div className={'avis-cycle' + (enLigne ? ' en-ligne' : ' fixe')} role="status">
       Tes changements s’appliquent aussi à ton cycle
     </div>
   )

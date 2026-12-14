@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lancer une séance · maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b0a;--carte:#1c1a18;--carte2:#262422;--controle:#2a2826;--texte:#fff;--t2:#a8a29e;--t3:#78716c;--accent:#f97316;--ok:#22c55e;--alerte:#f5c04a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#050505;color:var(--texte);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.3;display:flex;flex-direction:column;align-items:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+#demo{width:100%;max-width:520px;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--t2)}
+#demo button{background:#1c1a18;border-radius:999px;padding:6px 12px;font-size:12px;color:var(--t2)}
+#demo button.on{background:var(--alerte);color:#221a02;font-weight:600}
+#legende{width:100%;max-width:520px;padding:0 12px 8px;font-size:13px;color:var(--t2)}
+#tel{width:360px;height:731px;max-width:100%;background:var(--bg);border-radius:26px;outline:1px solid #2a2826;overflow:hidden;position:relative;flex:none}
+@media (max-width:480px){#tel{width:100%;height:auto;flex:1;border-radius:0;outline:0;min-height:0}}
+.ecran{position:absolute;inset:0;display:none;flex-direction:column}
+.ecran.on{display:flex}
+.page{flex:1;overflow:hidden;padding:14px 16px 0;display:flex;flex-direction:column;gap:12px}
+.onglets{height:63px;flex:none;display:flex;justify-content:space-around;align-items:center;background:rgba(20,19,18,.92);border-top:1px solid #1f1d1b;font-size:12px;color:var(--t2)}
+.onglets span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.onglets span.on{color:var(--accent)}
+.ico{width:22px;height:22px;border-radius:6px;border:2px solid currentColor;opacity:.8}
+.carte{background:var(--carte);border-radius:18px;padding:14px 16px}
+.gris{color:var(--t2)}
+.petit{font-size:14px}
+.leg{font-size:12px;color:var(--t2)}
+h1{font-size:16px;font-weight:600}
+h2{font-size:20px;font-weight:600}
+.entete{display:flex;align-items:center;gap:8px}
+.retour{width:44px;height:44px;display:grid;place-items:center;font-size:22px;color:var(--t2);margin-left:-10px}
+.btn{display:block;width:100%;text-align:center;border-radius:18px;padding:15px;font-weight:500;font-size:16px}
+.btn.orange{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(249,115,22,.22)}
+.btn.neutre{background:var(--controle);color:var(--texte)}
+.ligne{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #262422}
+.ligne:first-child{border-top:0}
+.ligne .n{margin-left:auto;font-size:14px;color:var(--t2)}
+.muscle{width:28px;height:28px;border-radius:8px;background:var(--carte2);flex:none}
+.pastilles{display:flex;gap:6px;flex-wrap:wrap}
+.pastille{background:var(--carte2);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--t2)}
+.bas{padding:10px 16px 12px;flex:none;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.cases div{padding:6px 0}
+.cases b{display:block;font-size:16px;font-weight:600}
+.semaine{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);padding-top:10px;border-top:1px solid #262422;margin-top:8px}
+.pt{width:8px;height:8px;border-radius:50%;background:#3a3735}
+.pt.ok{background:var(--ok)}
+.seance{flex:1;display:flex;flex-direction:column}
+.seance .haut{display:flex;justify-content:space-between;align-items:baseline}
+.vide{flex:1}
+.nouveau{outline:2px dashed var(--alerte);outline-offset:3px;border-radius:18px}
+.note{position:absolute;right:10px;background:var(--alerte);color:#221a02;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px}
+</style>
+</head>
+<body>
+<div id="demo">
+  <span>Programme :</span>
+  <button data-e="p0">Aujourd'hui</button>
+  <button data-e="p1">Avec le bouton</button>
+  <span style="width:100%"></span>
+  <span>Accueil, lundi (pas de séance prévue) :</span>
+  <button data-e="a0">Aujourd'hui</button>
+  <button data-e="a1">A · Faire une séance</button>
+  <button data-e="a2">B · Faire Blanca A</button>
+</div>
+<div id="legende"></div>
+
+<div id="tel">
+
+  <!-- Programme : écran d'une séance, comme aujourd'hui -->
+  <div class="ecran" id="p0">
+    <div class="page">
+      <div class="entete"><span class="retour">‹</span><h2>Blanca A</h2><span style="margin-left:auto;font-size:22px;color:var(--t2)">⋯</span></div>
+      <div class="petit gris" style="margin-top:-8px">Mardi ›</div>
+      <div class="petit gris">≈ 50 min · 7 exercices · 19 séries</div>
+      <div class="pastilles"><span class="pastille">Dos 6</span><span class="pastille">Quadriceps 3</span><span class="pastille">Pecs 3</span><span class="pastille">Épaules 2</span><span class="pastille">+3</span></div>
+      <div class="carte petit"><b style="font-weight:600">Échauffement</b> <span class="gris">· 4 mouvements ›</span></div>
+      <div class="carte" style="padding-top:4px;padding-bottom:4px">
+        <div class="ligne"><span class="muscle"></span>Presse à cuisses<span class="n">3 × 10–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Tirage vertical prise large<span class="n">3 × 10–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Tirage horizontal<span class="n">3 × 10–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Développé incliné haltères<span class="n">3 × 10–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Élévation latérale haltères<span class="n">2 × 12–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Extension triceps poulie corde<span class="n">2 × 12–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Gainage<span class="n">3 × 30 s</span></div>
+      </div>
+      <div class="petit gris" style="text-align:center">+ Ajouter des exercices</div>
+    </div>
+    <div class="onglets"><span><i class="ico"></i>Accueil</span><span><i class="ico"></i>Progrès</span><span><i class="ico"></i>Corps</span><span class="on"><i class="ico"></i>Programme</span></div>
+  </div>
+
+  <!-- Programme : avec le bouton -->
+  <div class="ecran" id="p1">
+    <div class="page">
+      <div class="entete"><span class="retour">‹</span><h2>Blanca A</h2><span style="margin-left:auto;font-size:22px;color:var(--t2)">⋯</span></div>
+      <div class="petit gris" style="margin-top:-8px">Mardi ›</div>
+      <div class="petit gris">≈ 50 min · 7 exercices · 19 séries</div>
+      <div class="pastilles"><span class="pastille">Dos 6</span><span class="pastille">Quadriceps 3</span><span class="pastille">Pecs 3</span><span class="pastille">Épaules 2</span><span class="pastille">+3</span></div>
+      <div class="carte petit"><b style="font-weight:600">Échauffement</b> <span class="gris">· 4 mouvements ›</span></div>
+      <div class="carte" style="padding-top:4px;padding-bottom:4px">
+        <div class="ligne"><span class="muscle"></span>Presse à cuisses<span class="n">3 × 10–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Tirage vertical prise large<span class="n">3 × 10–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Tirage horizontal<span class="n">3 × 10–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Développé incliné haltères<span class="n">3 × 10–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Élévation latérale haltères<span class="n">2 × 12–15</span></div>
+        <div class="ligne"><span class="muscle"></span>Extension triceps poulie corde<span class="n">2 × 12–15</span></div>
+      </div>
+    </div>
+    <div class="bas" style="position:relative">
+      <span class="note" style="top:-12px">nouveau</span>
+      <button class="btn orange nouveau" onclick="montrer('voir')">Faire cette séance</button>
+    </div>
+    <div class="onglets"><span><i class="ico"></i>Accueil</span><span><i class="ico"></i>Progrès</span><span><i class="ico"></i>Corps</span><span class="on"><i class="ico"></i>Programme</span></div>
+  </div>
+
+  <!-- Accueil lundi, aujourd'hui -->
+  <div class="ecran" id="a0">
+    <div class="page">
+      <div><h1>Lundi 14 déc.</h1><div class="leg">Sans objectif ›</div></div>
+      <div class="carte">
+        <div class="cases"><div><b>Noter ›</b><span class="leg">Poids</span></div><div><b>Noter ›</b><span class="leg">Sommeil</span></div><div><b>—</b><span class="leg">Calories</span></div></div>
+        <div class="semaine"><span class="pt"></span><span class="pt"></span>0 sur 2 cette semaine</div>
+      </div>
+      <div class="carte seance">
+        <div class="haut"><h2>Repos</h2><span class="petit gris">Faire une séance ›</span></div>
+        <div class="vide"></div>
+        <div class="petit gris" style="margin-bottom:10px">Ensuite, mardi : <b style="color:var(--texte);font-weight:600">Blanca A</b></div>
+        <button class="btn neutre">Voir la séance</button>
+      </div>
+    </div>
+    <div class="onglets"><span class="on"><i class="ico"></i>Accueil</span><span><i class="ico"></i>Progrès</span><span><i class="ico"></i>Corps</span><span><i class="ico"></i>Programme</span></div>
+  </div>
+
+  <!-- Accueil lundi, A -->
+  <div class="ecran" id="a1">
+    <div class="page">
+      <div><h1>Lundi 14 déc.</h1><div class="leg">Sans objectif ›</div></div>
+      <div class="carte">
+        <div class="cases"><div><b>Noter ›</b><span class="leg">Poids</span></div><div><b>Noter ›</b><span class="leg">Sommeil</span></div><div><b>—</b><span class="leg">Calories</span></div></div>
+        <div class="semaine"><span class="pt"></span><span class="pt"></span>0 sur 2 cette semaine</div>
+      </div>
+      <div class="carte seance">
+        <div class="haut"><h2>Repos</h2></div>
+        <div class="petit gris">Pas de séance prévue aujourd'hui.</div>
+        <div class="vide"></div>
+        <div class="petit gris" style="margin-bottom:10px">Ensuite, mardi : <b style="color:var(--texte);font-weight:600">Blanca A</b> · <span style="text-decoration:underline dotted">voir ›</span></div>
+        <div style="position:relative"><span class="note" style="top:-12px">nouveau</span>
+        <button class="btn neutre nouveau">Faire une séance quand même</button></div>
+      </div>
+    </div>
+    <div class="onglets"><span class="on"><i class="ico"></i>Accueil</span><span><i class="ico"></i>Progrès</span><span><i class="ico"></i>Corps</span><span><i class="ico"></i>Programme</span></div>
+  </div>
+
+  <!-- Accueil lundi, B -->
+  <div class="ecran" id="a2">
+    <div class="page">
+      <div><h1>Lundi 14 déc.</h1><div class="leg">Sans objectif ›</div></div>
+      <div class="carte">
+        <div class="cases"><div><b>Noter ›</b><span class="leg">Poids</span></div><div><b>Noter ›</b><span class="leg">Sommeil</span></div><div><b>—</b><span class="leg">Calories</span></div></div>
+        <div class="semaine"><span class="pt"></span><span class="pt"></span>0 sur 2 cette semaine</div>
+      </div>
+      <div class="carte seance">
+        <div class="haut"><h2>Repos</h2><span class="petit gris">Autre séance ›</span></div>
+        <div class="petit gris">Pas de séance prévue aujourd'hui.</div>
+        <div class="vide"></div>
+        <div class="petit gris" style="margin-bottom:10px">Prochaine, mardi : <b style="color:var(--texte);font-weight:600">Blanca A</b> · 7 exercices · ≈ 50 min</div>
+        <div style="position:relative"><span class="note" style="top:-12px">nouveau</span>
+        <button class="btn neutre nouveau" onclick="montrer('voir')">Faire Blanca A aujourd'hui</button></div>
+      </div>
+    </div>
+    <div class="onglets"><span class="on"><i class="ico"></i>Accueil</span><span><i class="ico"></i>Progrès</span><span><i class="ico"></i>Corps</span><span><i class="ico"></i>Programme</span></div>
+  </div>
+
+  <!-- Voir (où mènent les boutons) -->
+  <div class="ecran" id="voir">
+    <div class="page">
+      <div class="entete"><span class="retour" onclick="history.back()">‹</span><h2>Blanca A</h2></div>
+      <div class="petit gris" style="margin-top:-8px">≈ 50 min · 7 exercices · 19 séries</div>
+      <div class="carte"><b style="font-weight:600">Presse à cuisses</b><div class="petit gris">3 × 10–15 · effort 7/10</div></div>
+      <div class="carte"><b style="font-weight:600">Tirage vertical prise large</b><div class="petit gris">3 × 10–15 · effort 7/10</div></div>
+      <div class="carte"><b style="font-weight:600">Tirage horizontal</b><div class="petit gris">3 × 10–15 · effort 7/10</div></div>
+      <div class="carte"><b style="font-weight:600">Développé incliné haltères</b><div class="petit gris">3 × 10–15 · effort 7/10</div></div>
+      <div class="petit gris" style="text-align:center">C'est l'écran « Voir » de toujours.</div>
+    </div>
+    <div class="bas"><button class="btn orange">Démarrer</button></div>
+  </div>
+</div>
+
+<script>
+const textes = {
+  p0: "Aujourd'hui : on règle la séance, mais rien ne permet de la commencer. C'est là que Blanca s'est trompée deux fois.",
+  p1: "Un bouton en bas, toujours visible : il ouvre « Voir », puis « Démarrer » comme d'habitude. Touche-le.",
+  a0: "Aujourd'hui, un lundi : « Repos », un petit lien gris « Faire une séance », et « Voir la séance » qui montre celle de mardi sans la lancer.",
+  a1: "A : un bouton neutre « Faire une séance quand même » à la place de « Voir la séance ». Il ouvre la liste des séances.",
+  a2: "B (ma recommandation) : on propose directement la prochaine séance, en un appui. « Autre séance › » reste en haut pour en choisir une autre. Touche le bouton.",
+  voir: "Les deux boutons mènent ici : rien de nouveau, « Démarrer » lance la séance."
+}
+function montrer(id, sansHist) {
+  document.querySelectorAll('.ecran').forEach(e => e.classList.toggle('on', e.id === id))
+  document.querySelectorAll('#demo button').forEach(b => b.classList.toggle('on', b.dataset.e === id))
+  document.getElementById('legende').textContent = textes[id]
+  if (!sansHist) history.pushState({ id }, '')
+}
+document.querySelectorAll('#demo button').forEach(b => b.onclick = () => montrer(b.dataset.e))
+onpopstate = (e) => montrer(e.state?.id || 'p0', true)
+montrer('p0', true)
+</script>
+</body>
+</html>

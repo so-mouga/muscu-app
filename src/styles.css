@@ -8112,3 +8112,24 @@ button.jour-pas {
 .apercu-essai strong {
   color: var(--texte);
 }
+
+/* Écran d'une séance dans Programme : « Faire cette séance » reste visible au-dessus de la barre des onglets (déc. 2026). */
+.barre-faire {
+  position: sticky;
+  bottom: calc(var(--barre-onglets) + env(safe-area-inset-bottom));
+  margin: var(--e3) calc(-1 * var(--e4)) 0;
+  padding: var(--e2) var(--e4) var(--e3);
+  background: linear-gradient(to top, var(--bg) 80%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+  z-index: 4;
+}
+.avis-cycle.en-ligne {
+  margin: 0;
+  padding: 0;
+  background: none;
+  text-align: center;
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+}
