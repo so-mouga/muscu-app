@@ -8225,3 +8225,10 @@ button.jour-pas {
   background: var(--controle);
   color: var(--texte);
 }
+/* Short YouTube, filmé en hauteur : la fenêtre passe en hauteur, la vidéo est plus grande qu'en largeur. */
+.cadre-video.haut {
+  aspect-ratio: 9 / 16;
+  width: auto;
+  height: min(58vh, 520px);
+  margin: 0 auto;
+}

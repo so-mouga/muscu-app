@@ -12,7 +12,7 @@ export function LecteurVideo({ video }: { video: VideoExo }) {
   const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&rel=0&modestbranding=1`
   return (
     <div className="pile" style={{ gap: 'var(--e2)' }}>
-      <div className="cadre-video">
+      <div className={'cadre-video' + (video.short ? ' haut' : '')}>
         <iframe src={src} title="Vidéo du mouvement" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
       </div>
       <div className="faible petit-texte">En boucle, sans le son · vidéo de {video.auteur} sur YouTube</div>
@@ -46,7 +46,7 @@ export default function FenetreVideo({ exo, video, onFermer }: { exo: Exercice; 
         {vue === 'video' || !exo.image ? (
           <LecteurVideo video={video} />
         ) : (
-          <div className="cadre-video dessin-video">
+          <div className={'cadre-video dessin-video' + (video.short ? ' haut' : '')}>
             <img src={srcDessin(exo.image)} alt={exo.nom} />
           </div>
         )}

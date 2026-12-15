@@ -1,6 +1,7 @@
 /**
  * Vidéo YouTube du mouvement, par identifiant d'exercice (15 déc. 2026, demande de l'utilisateur pour Blanca,
- * qui comprend mal certains dessins ; en espagnol, sa langue, moins d'une minute, choisies par l'IA et validées par l'utilisateur).
+ * qui comprend mal certains dessins). En espagnol, sa langue ; des Shorts de préférence (pas de pub au début,
+ * plus grands à l'écran), regardés par Gemini (moi, je ne vois pas les vidéos) et validés par l'utilisateur.
  * Jamais copiées dans l'appli (droits d'auteur, poids) : intégrées depuis YouTube, donc il faut du réseau.
  * Rangées à part du catalogue : une version modifiée d'un exercice de base garde son identifiant, donc sa vidéo.
  */
@@ -9,20 +10,23 @@ export interface VideoExo {
   youtube: string
   /** Chaîne qui l'a faite, citée sous la vidéo. */
   auteur: string
+  /** Short YouTube : filmé en hauteur, sans pub avant ; la fenêtre passe en hauteur. */
+  short?: boolean
 }
 
 export const VIDEOS: Record<string, VideoExo> = {
-  presse: { youtube: 'XPcNdeC-STc', auteur: 'Manuel Escalera' },
-  tirage_large: { youtube: 'YhUPIm4scdA', auteur: 'Vitar Club' },
-  tirage_horizontal: { youtube: 'IFGBglEKLm8', auteur: 'Andrés López Performance' },
-  dev_incline_halteres: { youtube: 'Gj-qmf8kd4E', auteur: 'Men’s Health España' },
-  elevation_laterale_halteres: { youtube: 'V3LaKO8iZUE', auteur: 'Your House Fitness' },
-  extension_corde: { youtube: 'Fv7v6IAHc0I', auteur: 'Vitar Club' },
-  gainage: { youtube: 'YVPHj8I0QqQ', auteur: 'Educación Física MC' },
-  rdl_halteres: { youtube: 'x7W2BOKWWKs', auteur: 'Carlos Ruiz' },
-  face_pull: { youtube: 'xiyvM5O11Dc', auteur: 'IvoPhysical' },
-  curl_pupitre: { youtube: '8uPG5af7Y8g', auteur: 'Rodrigo Bermejo Trainer' },
-  crunch_machine: { youtube: 'SpeCtsXs40I', auteur: 'Método Lázaro' },
+  presse: { youtube: 'cMK4Q-aQJxY', auteur: 'Priscilla_bc', short: true },
+  tirage_large: { youtube: '-MS6Z88wv5I', auteur: 'Priscilla_bc', short: true },
+  tirage_horizontal: { youtube: 'IoYs1QwBN_Q', auteur: 'Priscilla_bc', short: true },
+  dev_incline_halteres: { youtube: 'rkhZVQcfi3s', auteur: 'Tavo Trainer', short: true },
+  elevation_laterale_halteres: { youtube: 'dd9xo-_ahCg', auteur: 'Priscilla_bc', short: true },
+  extension_corde: { youtube: 'c8Ewj6sLuSs', auteur: 'Priscilla_bc', short: true },
+  gainage: { youtube: 'S9_mGViO2cc', auteur: 'soyjosefitness', short: true },
+  rdl_halteres: { youtube: 'wfH61Y88fuo', auteur: 'Martinhm', short: true },
+  face_pull: { youtube: 'CkIoZeOKfPw', auteur: 'Maru lekhal', short: true },
+  curl_pupitre: { youtube: 'uKFasGZJGb8', auteur: 'Sergio Alonso Perez', short: true },
+  crunch_poulie: { youtube: 'Rbv92fjUPsE', auteur: 'Priscilla_bc', short: true },
+  crunch_machine: { youtube: 'l98-SYsMO0s', auteur: 'Alex Moreno Trainer', short: true },
 }
 
 export const videoDe = (exoId: string): VideoExo | undefined => VIDEOS[exoId]
