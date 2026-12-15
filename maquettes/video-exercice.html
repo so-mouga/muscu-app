@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vidéo du mouvement · maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b0a;--carte:#1c1a18;--carte2:#262422;--controle:#2a2826;--texte:#fff;--t2:#a8a29e;--t3:#78716c;--accent:#f97316;--ok:#22c55e;--alerte:#f5c04a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#050505;color:var(--texte);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.3;display:flex;flex-direction:column;align-items:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+#demo{width:100%;max-width:520px;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--t2)}
+#demo button{background:#1c1a18;border-radius:999px;padding:6px 12px;font-size:12px;color:var(--t2)}
+#demo button.on{background:var(--alerte);color:#221a02;font-weight:600}
+#legende{width:100%;max-width:520px;padding:0 12px 8px;font-size:13px;color:var(--t2);min-height:34px}
+#tel{width:360px;height:731px;max-width:100%;background:var(--bg);border-radius:26px;outline:1px solid #2a2826;overflow:hidden;position:relative;flex:none}
+@media (max-width:480px){#tel{width:100%;height:auto;flex:1;border-radius:0;outline:0;min-height:0}}
+.ecran{position:absolute;inset:0;display:none;flex-direction:column}
+.ecran.on{display:flex}
+.page{flex:1;overflow:hidden;padding:12px 16px 0;display:flex;flex-direction:column;gap:12px}
+.gris{color:var(--t2)} .petit{font-size:14px} .leg{font-size:12px;color:var(--t2)}
+.haut{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--t2)}
+.haut span{background:var(--controle);border-radius:14px;padding:8px 12px;font-size:13px;color:var(--texte)}
+.carte{background:var(--carte);border-radius:18px;padding:14px 16px}
+.nom{font-size:20px;font-weight:600}
+/* bandeau du dessin */
+.bandeau{position:relative;height:150px;background:#fff;border-radius:14px;overflow:hidden;cursor:pointer}
+.bandeau img{width:100%;height:100%;object-fit:contain}
+.btn-video{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:7px;background:rgba(12,11,10,.86);color:#fff;border-radius:999px;padding:8px 14px 8px 10px;font-size:15px;font-weight:500}
+.lecture{width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.lecture::after{content:"";border-left:8px solid #0c0b0a;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.vignette{position:relative;width:56px;height:56px;background:#fff;border-radius:12px;overflow:hidden;flex:none;cursor:pointer}
+.vignette img{width:100%;height:100%;object-fit:cover}
+.vignette .mini{position:absolute;inset:auto 4px 4px auto;width:22px;height:22px;border-radius:50%;background:rgba(12,11,10,.86);display:grid;place-items:center}
+.vignette .mini::after{content:"";border-left:7px solid #fff;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.pastilles{display:flex;gap:6px}
+.pastille{background:var(--carte2);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--t2)}
+.pastille.ok{color:var(--ok)}
+.pastille.en{background:#3a2a1c;color:var(--accent)}
+.chiffres{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.chiffres b{display:block;font-size:36px;font-weight:800}
+.pm{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.pm span{width:52px;height:40px;border-radius:12px;background:var(--controle);display:grid;place-items:center;font-size:20px;color:var(--t2)}
+.effort{display:flex;gap:6px}
+.effort span{flex:1;text-align:center;background:var(--controle);border-radius:12px;padding:10px 0;color:var(--t2)}
+.effort span.on{background:#4a4643;color:#fff}
+.voix{font-style:italic;font-weight:800;font-size:26px}
+.voix em{color:var(--accent);font-style:inherit}
+.bas{padding:10px 16px 14px;flex:none}
+.btn{display:block;width:100%;text-align:center;border-radius:18px;padding:15px;font-weight:500;font-size:16px}
+.btn.orange{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(249,115,22,.22)}
+.btn.neutre{background:var(--controle);color:var(--texte)}
+.anneau{width:210px;height:210px;border-radius:50%;border:10px solid var(--accent);margin:4px auto 0;display:grid;place-items:center;text-align:center}
+.anneau b{font-size:56px;font-weight:800;display:block;line-height:1}
+.trois{display:flex;gap:8px}.trois span{flex:1;text-align:center;background:var(--controle);border-radius:14px;padding:12px 0}
+/* fenêtre */
+.voile{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none;flex-direction:column;justify-content:flex-end}
+.voile.on{display:flex}
+.modal{background:#171614;border-radius:22px 22px 0 0;padding:10px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.poignee{width:40px;height:5px;border-radius:3px;background:#3a3735;margin:0 auto 2px}
+.cadre{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.cadre iframe,.cadre img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.onglets2{display:flex;background:var(--carte);border-radius:12px;padding:3px}
+.onglets2 span{flex:1;text-align:center;padding:8px 0;border-radius:10px;font-size:14px;color:var(--t2)}
+.onglets2 span.on{background:var(--controle);color:#fff}
+.nouveau{outline:2px dashed var(--alerte);outline-offset:3px}
+</style>
+</head>
+<body>
+<div id="demo">
+  <span>Écrans :</span>
+  <button data-e="a">1 · Avant la 1re série</button>
+  <button data-e="b">2 · La vidéo</button>
+  <button data-e="c">3 · Séries suivantes</button>
+  <button data-e="d">4 · Pendant le repos</button>
+</div>
+<div id="legende"></div>
+
+<div id="tel">
+
+  <!-- 1 : saisie, avant la première série : le grand dessin et le bouton Vidéo -->
+  <div class="ecran" id="a">
+    <div class="page">
+      <div class="haut"><span>Voir la séance</span><span>Machine prise</span><span>Fin de séance</span></div>
+      <div class="leg">Reste 7 exercices</div>
+      <div class="bandeau nouveau" onclick="montre('b')">
+        <img src="../public/dessins/presse.jpg" alt="">
+        <span class="btn-video"><span class="lecture"></span>Vidéo</span>
+      </div>
+      <div class="nom">Presse à cuisses ⓘ</div>
+      <div class="pastilles"><span class="pastille en">▶ S1</span><span class="pastille">S2</span><span class="pastille">S3</span></div>
+      <div class="voix">Bats <em>12</em>.</div>
+      <div class="chiffres">
+        <div><b>60</b><span class="leg">kg</span><div class="pm"><span>−</span><span>+</span></div></div>
+        <div><b>12</b><span class="leg">reps · vise 10–15</span><div class="pm"><span>−</span><span>+</span></div></div>
+      </div>
+      <div class="leg">Effort</div>
+      <div class="effort"><span>6</span><span class="on">7</span><span>8</span><span>9</span><span>10</span></div>
+    </div>
+    <div class="bas"><button class="btn orange">Valider</button></div>
+  </div>
+
+  <!-- 3 : séries suivantes : vignette avec le petit ▶ -->
+  <div class="ecran" id="c">
+    <div class="page">
+      <div class="haut"><span>Voir la séance</span><span>Machine prise</span><span>Fin de séance</span></div>
+      <div class="leg">Reste 7 exercices</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="vignette nouveau" onclick="montre('b')"><img src="../public/dessins/presse.jpg" alt=""><span class="mini"></span></div>
+        <div class="nom">Presse à cuisses ⓘ</div>
+      </div>
+      <div class="pastilles"><span class="pastille ok">✓ S1</span><span class="pastille en">▶ S2</span><span class="pastille">S3</span></div>
+      <div class="voix">Bats <em>11</em>.</div>
+      <div class="chiffres">
+        <div><b>60</b><span class="leg">kg</span><div class="pm"><span>−</span><span>+</span></div></div>
+        <div><b>11</b><span class="leg">reps · vise 10–15</span><div class="pm"><span>−</span><span>+</span></div></div>
+      </div>
+      <div class="leg">Effort</div>
+      <div class="effort"><span>6</span><span class="on">7</span><span>8</span><span>9</span><span>10</span></div>
+    </div>
+    <div class="bas"><button class="btn orange">Valider</button></div>
+  </div>
+
+  <!-- 4 : repos avant l'exercice suivant -->
+  <div class="ecran" id="d">
+    <div class="page">
+      <div class="haut"><span>Voir la séance</span><span>Machine prise</span><span>Fin de séance</span></div>
+      <div class="anneau"><div><b>1:12</b><span class="leg">repos</span></div></div>
+      <div class="trois"><span>−15</span><span>Passer</span><span>+15</span></div>
+      <div class="carte" style="display:flex;gap:12px;align-items:center">
+        <div class="vignette nouveau" onclick="montre('b','tirage')"><img src="../public/dessins/tirage_large.jpg" alt=""><span class="mini"></span></div>
+        <div><div class="leg">Exercice suivant</div><div style="font-weight:600">Tirage vertical prise large</div><div class="petit gris">3 × 35 kg × 10–15</div></div>
+      </div>
+    </div>
+    <div class="bas"><div class="leg" style="text-align:center">Plein écran</div></div>
+  </div>
+
+  <!-- 2 : la fenêtre de la vidéo, par-dessus l'écran -->
+  <div class="voile" id="b" onclick="if(event.target===this)ferme()">
+    <div class="modal">
+      <div class="poignee"></div>
+      <div class="nom" id="titre">Presse à cuisses</div>
+      <div class="onglets2"><span class="on" id="oV" onclick="vue('v')">Vidéo</span><span id="oD" onclick="vue('d')">Dessin</span></div>
+      <div class="cadre" id="cadre"></div>
+      <div class="petit gris">En boucle, sans le son · <span style="color:#fff;text-decoration:underline dotted">mettre le son</span></div>
+      <div class="leg">Vidéo de <span id="auteur">ORYZON Personal Trainers</span> sur YouTube</div>
+      <button class="btn neutre" onclick="ferme()">Fermer</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const VIDEOS={presse:{id:'KJ9MHCsQFD0',nom:'Presse à cuisses',auteur:'ORYZON Personal Trainers',img:'presse'},tirage:{id:'qEoc0Lv27Ro',nom:'Tirage vertical prise large',auteur:'Jose Perez Moino',img:'tirage_large'}}
+const LEG={a:'Avant la 1re série : le dessin en grand, et un bouton « ▶ Vidéo » posé dessus. Un appui sur le bouton ou sur le dessin ouvre la vidéo.',
+b:'La vidéo s’ouvre par-dessus l’écran, sans quitter Cran : le chrono continue derrière. Elle tourne en boucle, sans le son (le mouvement suffit, peu importe la langue). « Dessin » pour revoir l’image.',
+c:'Dès la 2e série, le dessin devient une vignette à côté du nom, avec un petit ▶. Même appui, même vidéo.',
+d:'Pendant le repos avant un autre exercice : la vignette du suivant, avec son ▶, pour voir le mouvement avant d’y aller.'}
+let fond='a',cle='presse'
+function montre(e,k){ if(e==='b'){cle=k||(fond==='d'?'tirage':'presse');ouvre();return}
+  fond=e;document.querySelectorAll('.ecran').forEach(x=>x.classList.toggle('on',x.id===e));ferme(true);marque(e)}
+function marque(e){document.querySelectorAll('#demo button').forEach(b=>b.classList.toggle('on',b.dataset.e===e));document.getElementById('legende').textContent=LEG[e]}
+function ouvre(){const v=VIDEOS[cle];document.getElementById('titre').textContent=v.nom;document.getElementById('auteur').textContent=v.auteur;vue('v');document.getElementById('b').classList.add('on');marque('b')}
+function vue(t){const v=VIDEOS[cle],c=document.getElementById('cadre');document.getElementById('oV').classList.toggle('on',t==='v');document.getElementById('oD').classList.toggle('on',t==='d')
+  c.innerHTML=t==='v'?`<img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt=""><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&mute=1&loop=1&playlist=${v.id}&playsinline=1&controls=0&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`:`<img src="../public/dessins/${v.img}.jpg" style="object-fit:contain;background:#fff" alt="">`}
+function ferme(silence){document.getElementById('b').classList.remove('on');document.getElementById('cadre').innerHTML='';if(!silence)marque(fond)}
+document.querySelectorAll('#demo button').forEach(b=>b.onclick=()=>montre(b.dataset.e))
+montre('a')
+</script>
+</body>
+</html>

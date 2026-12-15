@@ -44,6 +44,8 @@ import Deplie from '../components/Deplie'
 import EcranCircuit from '../components/EcranCircuit'
 import CircuitsFaits from '../components/CircuitsFaits'
 import Dessin, { srcDessin } from '../components/Dessin'
+import FenetreVideo from '../components/Video'
+import { videoDe } from '../data/videos'
 import { circuitAFaire, circuitsRestants, dureeCircuit, faitCircuit, resumeCircuit } from '../lib/circuits'
 
 function stocke<T>(cle: string, defaut: T): T {
@@ -762,7 +764,8 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
           onFermer={() => setSeriesDe(null)}
         />
       )}
-      {dessinDe && catalogue.exo(dessinDe).image && createPortal(<Photo src={srcDessin(catalogue.exo(dessinDe).image!)} titre={catalogue.exo(dessinDe).nom} onFermer={() => setDessinDe(null)} />, document.body)}
+      {dessinDe && videoDe(dessinDe) && <FenetreVideo exo={catalogue.exo(dessinDe)} video={videoDe(dessinDe)!} onFermer={() => setDessinDe(null)} />}
+      {dessinDe && !videoDe(dessinDe) && catalogue.exo(dessinDe).image && createPortal(<Photo src={srcDessin(catalogue.exo(dessinDe).image!)} titre={catalogue.exo(dessinDe).nom} onFermer={() => setDessinDe(null)} />, document.body)}
       {noteDe !== null && plans[noteDe] && <FenetreNote seance={seance} exo={exos[noteDe]} noteFixe={plans[noteDe].note ?? exos[noteDe].notes} noteAvant={noteAvant(plans[noteDe].exoId)} onFermer={() => setNoteDe(null)} />}
       {choix && (
         <ChoixExo
@@ -919,7 +922,7 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
           )}
           <div className="ligne entre">
             {/* On change de machine : son dessin, pour la repérer pendant le repos. */}
-            {exo.image && exoFini && <Dessin image={exo.image} taille={56} onClick={() => setDessinDe(exo.id)} />}
+            {exo.image && exoFini && <Dessin image={exo.image} taille={56} onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
             <h2 style={{ flex: 1 }}>{exo.nom}</h2>
             <BoutonInfos onClick={() => setInfos(exo.id)} />
           </div>
@@ -1139,7 +1142,7 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
                 {enSuperset && <div className="superset-badge-saisie">{enteteSuperset(enCours)}</div>}
                 <div className="ligne entre" style={{ alignItems: 'flex-start' }}>
                   {/* Une fois l'exercice commencé, le dessin reste à portée, en petit. */}
-                  {exo.image && n > 0 && <Dessin image={exo.image} taille={40} onClick={() => setDessinDe(exo.id)} />}
+                  {exo.image && n > 0 && <Dessin image={exo.image} taille={40} onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <h2>{exo.nom}</h2>
                     {enSuperset && ensuiteSuperset(enCours)}
@@ -1147,7 +1150,7 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
                   <BoutonInfos onClick={() => setInfos(exo.id)} />
                 </div>
                 {/* Avant la première série : le dessin en grand, pour reconnaître la machine et le mouvement. */}
-                {exo.image && n === 0 && <Dessin image={exo.image} large onClick={() => setDessinDe(exo.id)} />}
+                {exo.image && n === 0 && <Dessin image={exo.image} large onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
                 <LigneSeries
                   avant={
                     !chauffes.length ? undefined : restantesChauffe === 0 ? (

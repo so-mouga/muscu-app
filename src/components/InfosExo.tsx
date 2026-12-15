@@ -2,6 +2,8 @@ import { ArrowLeft, ChevronRight, Info, StickyNote, X } from 'lucide-react'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { consigne } from '../data/consignes'
+import { videoDe } from '../data/videos'
+import { LecteurVideo } from './Video'
 import { useRetour } from '../lib/nav'
 import { kg } from '../lib/calc'
 import type { Exercice } from '../types'
@@ -124,7 +126,8 @@ export default function InfosExo({ exo, onFermer, action, consignesSeules }: { e
                 <X size={22} />
               </button>
             </div>
-            {exo.image && !consignesSeules && <img src={exo.image} alt={exo.nom} className="photo-grande" />}
+            {/* La vidéo passe devant le dessin : elle montre le mouvement entier. */}
+            {videoDe(exo.id) ? <LecteurVideo video={videoDe(exo.id)!} /> : exo.image && !consignesSeules && <img src={exo.image} alt={exo.nom} className="photo-grande" />}
             <Consignes exo={exo} />
             {exo.notes && <div className="faible"><StickyNote size={14} className="ico-texte" /> {exo.notes}</div>}
             {!avecConsignes && !exo.notes && <div className="faible">Pas encore de consignes pour cet exercice.</div>}
