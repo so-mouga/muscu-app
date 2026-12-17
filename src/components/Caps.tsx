@@ -6,6 +6,7 @@ import type { Catalogue } from '../catalogue'
 import { db, setReglage } from '../db'
 import { CAPS_MAX, CLE_CAPS, capMin, capPropose, capsEnCours, dureeCap, etatCap, lireCaps, niveau, regleCap, regleEnClair, texteCap, texteReste, type Cap, type RegleCap } from '../lib/caps'
 import { dateCourte, dateISO } from '../lib/calc'
+import { chargeMaxDe, chargeVoisine, listeCharges } from '../lib/charges'
 import { useRetour } from '../lib/nav'
 import type { Exercice, ExoPlan, Seance } from '../types'
 
@@ -41,8 +42,9 @@ function FenetreCap({ exo, regle, actuel, cap, onFermer }: { exo: Exercice; regl
   const min = capMin(exo, regle, actuel)
   const [cible, setCible] = useState(cap && cap.cible >= min ? cap.cible : (capPropose(exo, regle, actuel) ?? min))
   const pas = regle.genre === 'charge' ? exo.pas : 1
-  const max = regle.genre === 'charge' && exo.chargeMax ? exo.chargeMax : Infinity
-  const changer = (sens: number) => setCible((c) => Math.min(max, Math.max(min, Math.round((c + sens * pas) * 100) / 100)))
+  const max = (regle.genre === 'charge' && chargeMaxDe(exo)) || Infinity
+  const parListe = regle.genre === 'charge' && !!listeCharges(exo)
+  const changer = (sens: number) => setCible((c) => Math.min(max, Math.max(min, parListe ? chargeVoisine(exo, c, sens > 0 ? 1 : -1) : Math.round((c + sens * pas) * 100) / 100)))
   const fixer = () => {
     void fixerCap(cap ? { ...cap, cible } : { ...regle, exoId: exo.id, cible, depart: actuel, depuis: dateISO() })
     onFermer()
@@ -116,7 +118,7 @@ export function CapExo({ exo, seances, catalogue }: { exo: Exercice; seances: Se
         <div className="faible">
           Le {dateCourte(etat.franchi.date).replace(/^\S+\s/, '')}, {dureeCap(cap.depuis, etat.franchi.date)}. Tu partais de {texteCap(exo, cap, cap.depart)}.
         </div>
-        {(!exo.chargeMax || cap.genre === 'reps' || etat.niveau < exo.chargeMax) && (
+        {(!chargeMaxDe(exo) || cap.genre === 'reps' || etat.niveau < chargeMaxDe(exo)!) && (
           <button type="button" className="btn plein" onClick={() => setFenetre(true)}>
             Fixer le cap suivant
           </button>

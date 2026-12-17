@@ -1,7 +1,8 @@
 import { Trophy } from 'lucide-react'
 import { useState } from 'react'
-import { chargeDecalee, ecartSerie, enTemps, kg, serieTexte } from '../lib/calc'
+import { ecartSerie, enTemps, kg, serieTexte } from '../lib/calc'
 import { useRetour } from '../lib/nav'
+import { chargeVoisine } from '../lib/charges'
 import type { Suggestion } from '../lib/progression'
 import { db, historiqueDe } from '../db'
 import { pareil } from '../lib/progression'
@@ -42,7 +43,7 @@ export default function EditeurObjectif({ exo, base, actuel, faites, precedente,
   const pasQte = enTemps(exo) ? 5 : 1
   const uniteQte = enTemps(exo) ? 's' : 'rep'
   const decaler = (dc: number, dr: number) => {
-    if (dc) setCharges((c) => c.map((x) => chargeDecalee(exo, x, dc)))
+    if (dc) setCharges((c) => c.map((x) => chargeVoisine(exo, x, dc > 0 ? 1 : -1)))
     if (dr) setReps((r) => r.map((x) => Math.max(1, x + dr)))
     setTextes((t) => t.map(() => null))
   }
@@ -92,7 +93,7 @@ export default function EditeurObjectif({ exo, base, actuel, faites, precedente,
               {faites[i] ? <Fait n={`S${i + 1}`} s={faites[i]} avant={precedente[i]} exo={exo} /> : <div className="faible">S{i + 1}</div>}
               <div className="objectif-colonnes">
                 <span className="objectif-stepper">
-                  <button type="button" aria-label={`Moins de charge, série ${i + 1}`} onClick={() => (majCharge(i, (v) => chargeDecalee(exo, v, -pas)), oublierTexte(i))}>
+                  <button type="button" aria-label={`Moins de charge, série ${i + 1}`} onClick={() => (majCharge(i, (v) => chargeVoisine(exo, v, -1)), oublierTexte(i))}>
                     −
                   </button>
                   <input
@@ -109,7 +110,7 @@ export default function EditeurObjectif({ exo, base, actuel, faites, precedente,
                       majCharge(i, (w) => (t.trim() === '' ? null : isNaN(v) ? w : v))
                     }}
                   />
-                  <button type="button" aria-label={`Plus de charge, série ${i + 1}`} onClick={() => (majCharge(i, (v) => chargeDecalee(exo, v, pas)), oublierTexte(i))}>
+                  <button type="button" aria-label={`Plus de charge, série ${i + 1}`} onClick={() => (majCharge(i, (v) => chargeVoisine(exo, v, 1)), oublierTexte(i))}>
                     +
                   </button>
                 </span>

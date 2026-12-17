@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paliers d'une machine · maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b0a;--carte:#1c1a18;--carte2:#262422;--controle:#2a2826;--texte:#fff;--t2:#a8a29e;--t3:#78716c;--accent:#f97316;--ok:#22c55e;--info:#56b4e9;--alerte:#f5c04a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#050505;color:var(--texte);font-family:Barlow,system-ui,sans-serif;font-size:16px;line-height:1.3;display:flex;flex-direction:column;align-items:center}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}
+input{font:inherit;color:inherit}
+#demo{width:100%;max-width:520px;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--t2)}
+#demo button{background:#1c1a18;border-radius:999px;padding:6px 12px;font-size:12px;color:var(--t2)}
+#demo button.on{background:var(--alerte);color:#221a02;font-weight:600}
+#legende{width:100%;max-width:520px;padding:0 12px 8px;font-size:13px;color:var(--t2);min-height:52px}
+#tel{width:360px;height:731px;max-width:100%;background:var(--bg);border-radius:26px;outline:1px solid #2a2826;overflow:hidden;position:relative;flex:none}
+@media (max-width:480px){#tel{width:100%;height:auto;flex:1;border-radius:0;outline:0;min-height:0}}
+.ecran{position:absolute;inset:0;display:none;flex-direction:column}
+.ecran.on{display:flex}
+.gris{color:var(--t2)}
+.petit{font-size:14px}
+.leg{font-size:12px;color:var(--t2)}
+h2{font-size:20px;font-weight:600}
+.btn{display:block;width:100%;text-align:center;border-radius:18px;padding:15px;font-weight:500;font-size:16px}
+.btn.orange{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(249,115,22,.22)}
+.btn.neutre{background:var(--controle)}
+.nouveau{outline:2px dashed var(--alerte);outline-offset:4px;border-radius:14px}
+
+/* fenêtre du bas */
+.voile{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.derriere{position:absolute;inset:0;padding:16px;opacity:.35}
+.modal{position:absolute;left:0;right:0;bottom:0;background:#171615;border-radius:22px 22px 0 0;padding:10px 16px 18px;display:flex;flex-direction:column;gap:16px;max-height:92%;overflow:auto}
+.poignee{width:40px;height:4px;border-radius:9px;background:#3a3735;margin:0 auto}
+.tete{display:flex;justify-content:space-between;align-items:flex-start}
+.croix{width:44px;height:44px;display:grid;place-items:center;font-size:22px;color:var(--t2);margin:-8px -10px 0 0}
+.bloc{display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{background:var(--controle);border-radius:999px;padding:9px 13px;font-size:14px;min-height:40px}
+.chips button.on{background:#4a4644;font-weight:600}
+.champ{background:var(--controle);border:0;border-radius:14px;padding:12px 14px;width:100%;font-size:16px}
+.lien{color:var(--t2);font-size:14px;padding:10px 0;display:flex;align-items:center;gap:8px}
+.lien b{color:var(--texte);font-weight:500}
+.puis{background:var(--carte);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.puis .rang{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.mini{background:var(--controle);border:0;border-radius:10px;width:64px;padding:8px;text-align:center;font-size:16px;text-decoration:underline dotted var(--t3);text-underline-offset:4px}
+.charges{font-size:14px;color:var(--t2);line-height:1.6}
+.charges b{color:var(--texte);font-weight:600}
+.charges .saut{color:var(--texte);font-weight:600}
+.chips.lecture span{background:var(--carte2);border-radius:999px;padding:5px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.retirer{color:var(--t2);font-size:13px;align-self:flex-start;padding:4px 0}
+
+/* saisie en séance */
+.seance{padding:12px 16px;display:flex;flex-direction:column;gap:14px;flex:1}
+.entete-s{display:flex;justify-content:space-between;font-size:12px;color:var(--t2)}
+.nom{font-size:20px;font-weight:600;display:flex;align-items:center;gap:8px}
+.i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--t3);display:grid;place-items:center;font-size:12px;color:var(--t2)}
+.series{display:flex;gap:8px}
+.serie{background:var(--carte2);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--t2)}
+.serie.en{background:rgba(249,115,22,.16);color:#fdba74}
+.voix{font-style:italic;font-weight:800;font-size:26px}
+.nombres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nb{background:var(--carte);border-radius:18px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.nb .v{font-size:36px;font-weight:800;font-variant-numeric:tabular-nums}
+.nb .u{font-size:13px;color:var(--t2)}
+.pm{display:flex;gap:10px}
+.pm button{width:52px;height:44px;border-radius:14px;background:var(--controle);font-size:24px;text-align:center}
+.suite{display:none}
+.effort{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.effort button{background:var(--controle);border-radius:14px;height:48px;text-align:center;font-size:18px}
+.effort button.on{background:#4a4644;font-weight:600}
+.ligne-v{font-size:14px;color:var(--ok);text-align:center;min-height:18px}
+
+/* fin de séance */
+.fin{padding:16px;display:flex;flex-direction:column;gap:12px}
+.carte{background:var(--carte);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.opt{background:var(--carte2);border-radius:14px;padding:12px;position:relative}
+.opt.on{background:#3a3735}
+.opt.on::after{content:'✓';position:absolute;right:10px;top:8px;color:var(--texte);font-size:14px}
+.orange{color:var(--accent);font-weight:600}
+.pourquoi{font-size:13px;color:var(--t2)}
+</style>
+</head>
+<body>
+<div id="demo">
+  <span>Écran :</span>
+  <button data-e="1" class="on">1 · Réglages</button>
+  <button data-e="2">2 · Le palier change</button>
+  <button data-e="3">3 · En séance</button>
+  <button data-e="4">4 · Prochaine fois</button>
+</div>
+<div id="legende"></div>
+
+<div id="tel">
+
+  <!-- 1. Réglages de la machine, rien de changé sauf une ligne -->
+  <div class="ecran on" id="e1">
+    <div class="derriere"><div class="nom">Presse à cuisses</div></div>
+    <div class="voile"></div>
+    <div class="modal">
+      <div class="poignee"></div>
+      <div class="tete">
+        <div><h2>Réglages de la machine</h2><div class="gris">Presse à cuisses</div></div>
+        <button class="croix">✕</button>
+      </div>
+      <div class="bloc">
+        <div class="petit">Palier</div>
+        <div class="leg">L’écart entre deux charges : boutons − et + et montée de charge.</div>
+        <div class="chips">
+          <button>1 kg</button><button>1,25 kg</button><button class="on">2 kg</button><button>2,5 kg</button><button>5 kg</button><button>10 kg</button><button>Autre</button>
+        </div>
+        <button class="lien nouveau" onclick="montrer(2)"><b>+</b> Les charges ne vont pas de 2 en 2 ? Tape-les</button>
+      </div>
+      <div class="bloc">
+        <div class="petit">Charge maximale, facultatif</div>
+        <div class="leg">Le haut de la pile. L’appli ne propose pas de monter au-delà.</div>
+        <input class="champ" placeholder="Pas de limite" value="85">
+      </div>
+      <div class="bloc">
+        <div class="petit">Note</div>
+        <input class="champ" placeholder="Réglage du siège, prise…" value="Siège au cran 4">
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Ouvert : à partir de 10 kg, 5 kg -->
+  <div class="ecran" id="e2">
+    <div class="derriere"><div class="nom">Extension triceps poulie corde</div></div>
+    <div class="voile"></div>
+    <div class="modal">
+      <div class="poignee"></div>
+      <div class="tete">
+        <div><h2>Réglages de la machine</h2><div class="gris">Extension triceps poulie corde</div></div>
+        <button class="croix">✕</button>
+      </div>
+      <div class="bloc">
+        <div class="petit">Palier</div>
+        <div class="leg">L’écart entre deux charges : boutons − et + et montée de charge.</div>
+        <div class="chips">
+          <button>1 kg</button><button>1,25 kg</button><button>2 kg</button><button>2,5 kg</button><button>5 kg</button><button>10 kg</button><button>Autre</button>
+        </div>
+        <div class="leg">Remplacé par tes charges, dessous.</div>
+      </div>
+      <div class="bloc nouveau">
+        <div class="petit">Charges de ta machine, facultatif</div>
+        <div class="leg">Recopie ce qui est écrit sur la pile, séparé par des espaces. Les boutons − et +, la montée de charge et la charge max suivent cette liste.</div>
+        <input class="champ" id="liste" inputmode="decimal" value="2,5 5 10 15 20 25 30 35">
+        <div class="chips lecture" id="pastilles"></div>
+        <div class="leg" id="resume"></div>
+        <button class="retirer">Effacer, revenir au palier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. En séance : le + saute de 10 à 15 -->
+  <div class="ecran" id="e3">
+    <div class="seance">
+      <div class="entete-s"><span>Reste 6 exercices</span><span>12 min de séance</span></div>
+      <div class="nom">Extension triceps poulie corde <span class="i">i</span></div>
+      <div class="series"><span class="serie en">▶ S1</span><span class="serie">S2</span><span class="serie">S3</span></div>
+      <div class="voix">Bats 12.</div>
+      <div class="nombres">
+        <div class="nb">
+          <div class="v" id="charge">10</div><div class="u">kg</div>
+          <div class="pm nouveau"><button onclick="bouger(-1)">−</button><button onclick="bouger(1)">+</button></div>
+          <div class="suite" id="suite"></div>
+        </div>
+        <div class="nb">
+          <div class="v">12</div><div class="u">reps · vise 12–15</div>
+          <div class="pm"><button>−</button><button>+</button></div>
+          <div class="suite"></div>
+        </div>
+      </div>
+      <div class="ligne-v" id="verdict"></div>
+      <div class="leg">Effort</div>
+      <div class="effort"><button>6</button><button class="on">7</button><button>8</button><button>9</button><button>10</button></div>
+      <div style="flex:1"></div>
+      <button class="btn orange">Valider la série</button>
+    </div>
+  </div>
+
+  <!-- 4. Fin de séance : le conseil propose une charge qui existe -->
+  <div class="ecran" id="e4">
+    <div class="fin">
+      <h2>Pour la prochaine fois</h2>
+      <div class="carte">
+        <div><b>Extension triceps poulie corde</b><div class="leg">10 kg · tu as fait 15, 15, 15</div></div>
+        <div class="opt"><div class="petit">Comme aujourd’hui</div><div class="leg">10 kg × 15/15/15</div></div>
+        <div class="opt on nouveau"><div class="petit">Tu peux monter</div><div class="leg"><span class="orange">15 kg</span> × 10/10/10</div></div>
+        <div class="pourquoi">Pourquoi : tes 3 séries sont au haut de ta fourchette (15). Sur cette poulie, après 10 kg vient 15 kg : c’est un gros saut (+50 %), alors on repart au bas, 10 reps.</div>
+      </div>
+      <div class="carte">
+        <div><b>Tirage vertical prise large</b><div class="leg">25 kg · tu as fait 12, 12, 11</div></div>
+        <div class="opt"><div class="petit">Comme aujourd’hui</div><div class="leg">25 kg × 12/12/11</div></div>
+        <div class="opt on"><div class="petit">Tu peux viser plus</div><div class="leg">25 kg × 12/12/<span class="orange">12</span></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const LEG = {
+  1: 'La fenêtre « Réglages de la machine » (le ⓘ en séance) ne change pas pour une machine régulière : un appui sur le palier. Une ligne en plus dessous, pour les autres. Appuie dessus.',
+  2: 'Ta poulie : tu recopies les charges de la pile, une fois. Elles s’affichent en pastilles pour vérifier, et la dernière devient la charge max (plus de case à part). Change la liste : tout suit.',
+  3: 'En séance, rien de nouveau à l’écran : le + suit ta liste (10 → 15), le − aussi (10 → 5 → 2,5 → 0). Essaie.',
+  4: 'Le conseil de monter propose une charge qui existe sur la pile (15 kg, pas 12), dit pourquoi le saut est gros, et vise le bas de la fourchette.'
+}
+const fmt = v => String(Math.round(v*100)/100).replace('.', ',')
+let liste = []
+const lire = t => [...new Set(t.split(/[\s;\/]+/).map(x => parseFloat(x.replace(',', '.'))).filter(v => v >= 0))].sort((x, y) => x - y)
+function charges() { return liste.length ? liste : [2,4,6,8,10,15,20,25,30,35] }
+function majListe() {
+  liste = lire(document.getElementById('liste').value)
+  document.getElementById('pastilles').innerHTML = liste.map(v => `<span>${fmt(v)}</span>`).join('')
+  document.getElementById('resume').textContent = liste.length ? `${liste.length} charges · de ${fmt(liste[0])} à ${fmt(liste[liste.length-1])} kg · charge max ${fmt(liste[liste.length-1])} kg` : 'Aucune charge tapée : le palier compte.'
+}
+document.getElementById('liste').oninput = majListe
+majListe()
+
+let charge = 10
+function bouger(s) {
+  const l = [...new Set([0, ...charges()])]
+  const i = l.findIndex(v => Math.abs(v - charge) < 1e-9)
+  const j = Math.max(0, Math.min(l.length - 1, i + s))
+  charge = l[j]
+  document.getElementById('charge').textContent = fmt(charge)
+  majSuite()
+}
+function majSuite() {
+  const l = [...new Set([0, ...charges()])]
+  const i = l.findIndex(v => Math.abs(v - charge) < 1e-9)
+  const av = i > 0 ? fmt(l[i-1]) : '—', ap = i < l.length - 1 ? fmt(l[i+1]) : '—'
+  document.getElementById('suite').textContent = `− ${av} · + ${ap} kg`
+  document.getElementById('verdict').textContent = charge > 10 ? 'Plus lourd qu’avant.' : ''
+}
+majSuite()
+
+function montrer(n) {
+  document.querySelectorAll('.ecran').forEach(e => e.classList.toggle('on', e.id === 'e' + n))
+  document.querySelectorAll('#demo button').forEach(b => b.classList.toggle('on', b.dataset.e == n))
+  document.getElementById('legende').textContent = LEG[n]
+}
+document.querySelectorAll('#demo button').forEach(b => b.onclick = () => montrer(+b.dataset.e))
+montrer(1)
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@ import { enFourchette } from './programme'
 import { MUSCLES } from '../data/exercices'
 import type { Cycle, Exercice, ExoPlan, Muscle, Programme, SeanceModele } from '../types'
 import { dateISO, lundi } from './calc'
+import { chargeProche, chargeVoisine } from './charges'
 import type { Suggestion } from './progression'
 
 const SEMAINE = 7 * 86400000
@@ -260,8 +261,6 @@ export function planDeload(p: ExoPlan): ExoPlan {
   return { ...p, finisseur: false, series: p.series.slice(0, n).map((s) => ({ ...s, rpe: Math.min(7, Math.max(6, s.rpe - 2)) })) }
 }
 
-const arrondiPas = (x: number, pas: number) => Math.round(Math.round(x / pas) * pas * 100) / 100
-
 /**
  * Charges −10 % (arrondies au pas de l'exercice) par rapport à l'objectif normal. Si le palier est trop gros pour ça
  * (plus d'un quart de la charge : petits haltères), on garde la charge : la moitié des séries et l'effort allègent déjà. Jamais 0 kg.
@@ -269,11 +268,11 @@ const arrondiPas = (x: number, pas: number) => Math.round(Math.round(x / pas) * 
 export function suggestionDeload(exo: Exercice, s: Suggestion): Suggestion {
   const alleger = (c: number | null) => {
     if (c === null || c <= 0 || exo.mode === 'elastique' || exo.assistance) return c
-    const r = arrondiPas(c * 0.9, exo.pas)
+    const r = chargeProche(exo, c * 0.9)
     if (r < c && r > 0) return r
-    const unCran = arrondiPas(c - exo.pas, exo.pas)
-    if (exo.mode === 'poids_corps') return Math.max(0, unCran)
-    return unCran > 0 && exo.pas / c <= 0.25 ? unCran : c
+    if (exo.mode === 'poids_corps') return Math.max(0, Math.round((c - exo.pas) * 100) / 100)
+    const unCran = chargeVoisine(exo, c, -1)
+    return unCran > 0 && (c - unCran) / c <= 0.25 ? unCran : c
   }
   const charges = s.charges.map(alleger)
   const memes = charges.every((c, i) => c === s.charges[i]) && charges.some((c) => c !== null && c > 0) && exo.mode !== 'elastique' && !exo.assistance

@@ -5,6 +5,7 @@ import type { Cycle, Exercice, ExoPlan, Muscle, Programme, Seance, SeanceModele 
 import { chrono, dateCourte, dureeEstimee, kg, schemaPlan, semaineType, seriesEnClair, texteChauffe, volumePrevu } from './calc'
 import { etatCycle } from './cycle'
 import { historiqueDe } from './historique'
+import { listeCharges, texteCharges } from './charges'
 import { sousTitrePerso } from './programme'
 import { nomPhase, phaseA, type EtapeObjectifs } from './objectifs'
 import { etatVolume } from './volume'
@@ -53,7 +54,10 @@ export function reposPartage(p: ExoPlan, dernierExo = false): string {
 export function ligneExo(exo: Exercice, p: ExoPlan, i: number, dernierExo = false): string {
   const repos = p.enchaine ? `superset avec le ${i + 2}, ${p.repos > 0 ? `${chrono(p.repos)} pour changer de poste` : 'sans repos entre les deux'}` : reposPartage(p, dernierExo)
   // La charge max de la machine, si elle est réglée : sans elle, une IA peut conseiller une charge qui n'existe pas.
-  const max = exo.chargeMax !== undefined && !exo.assistance ? `charge max de la machine : ${kg(exo.chargeMax)} ${exo.mode === 'par_main' ? 'kg/main' : 'kg'}` : ''
+  const unite = exo.mode === 'par_main' ? 'kg/main' : 'kg'
+  // Les charges recopiées sur la pile, sinon la charge max : sans elles, une IA peut conseiller une charge qui n'existe pas.
+  const l = listeCharges(exo)
+  const max = l ? texteCharges(l, unite) : exo.chargeMax !== undefined && !exo.assistance ? `charge max de la machine : ${kg(exo.chargeMax)} ${unite}` : ''
   return [`${i + 1}. ${exo.nom}`, schemaPlan(exo, p), effort(p), repos, p.finisseur ? 'finisseur' : '', p.optionnel ? 'optionnel' : '', max].filter(Boolean).join(' · ')
 }
 

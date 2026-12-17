@@ -1,5 +1,6 @@
 import type { Exercice, ExoPlan, Seance, Serie } from '../types'
 import { chargeQte, chargesTexte, enTemps, kg } from './calc'
+import { chargeMaxDe, chargeVoisine, listeCharges } from './charges'
 
 export type Decision = 'augmenter' | 'plus_une_rep' | 'consolider' | 'baisser' | 'calibrer' | 'depart' | 'manuel' | 'pareil'
 
@@ -73,6 +74,8 @@ function bilan(series: Serie[], plan: ExoPlan): Bilan | null {
 }
 
 export function increment(exo: Exercice, c: number): number {
+  // Charges recopiées sur la pile : la suivante (la précédente pour une assistance). 0 en haut de la liste.
+  if (listeCharges(exo)) return arrondi(Math.abs(chargeVoisine(exo, c, exo.assistance ? -1 : 1) - c))
   if (exo.mode === 'poids_corps' || exo.mode === 'elastique' || exo.assistance) return exo.pas
   return exo.pas * Math.max(1, Math.ceil((c * 0.025) / exo.pas - EPS))
 }
@@ -81,6 +84,7 @@ export function increment(exo: Exercice, c: number): number {
 const plusDur = (exo: Exercice, c: number) => (exo.assistance ? Math.max(0, arrondi(c - increment(exo, c))) : arrondi(c + increment(exo, c)))
 
 function decrement(exo: Exercice, c: number): number {
+  if (listeCharges(exo)) return arrondi(Math.abs(chargeVoisine(exo, c, exo.assistance ? 1 : -1) - c))
   if (exo.mode === 'poids_corps' || exo.mode === 'elastique' || exo.assistance) return exo.pas
   return exo.pas * Math.max(1, Math.floor((c * 0.05) / exo.pas + EPS))
 }
@@ -145,8 +149,8 @@ export function suggere(exo: Exercice, plan: ExoPlan, historique: Serie[][]): Su
     const inc = increment(exo, ref)
     // Une assistance en moins ne fait pas un saut de charge : le poids du corps reste le gros du travail.
     const grosSaut = !exo.assistance && (exo.mode === 'machine' || exo.mode === 'par_main') && ref > 0 && inc / ref > SAUT_MAX + EPS
-    const max = exo.chargeMax
-    if (max !== undefined && ref + inc > max + EPS) {
+    const max = chargeMaxDe(exo)
+    if ((max !== undefined && ref + inc > max + EPS) || inc <= EPS) {
       return {
         decision: 'consolider',
         charges: memesCharges(),
@@ -381,7 +385,8 @@ export function monterMaintenant(exo: Exercice, plan: ExoPlan, precedente: Serie
   if (precedente.reps < p.repsMax + 3) return null
   if (exo.assistance && precedente.charge <= 0) return null
   const c = plusDur(exo, precedente.charge)
-  return exo.chargeMax !== undefined && c > exo.chargeMax + EPS ? null : c
+  const max = chargeMaxDe(exo)
+  return (max !== undefined && c > max + EPS) || Math.abs(c - precedente.charge) <= EPS ? null : c
 }
 
 /** Ce que l'objectif demande de plus que la dernière fois pour la série `i` : « +2,5 kg », « +1 rep » (null sinon). */

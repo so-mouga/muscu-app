@@ -1,5 +1,6 @@
 import type { Exercice, ExoPlan, Seance, Serie } from '../types'
 import { chargeTexte, enTemps, kg } from './calc'
+import { chargeMaxDe, chargeVoisine, listeCharges } from './charges'
 import { serieComptee } from './historique'
 import { fourchetteParDefaut } from './programme'
 
@@ -85,14 +86,23 @@ export function capPropose(exo: Exercice, regle: RegleCap, actuel: number | null
   if (actuel === null) return null
   if (regle.genre === 'reps') return actuel + 2
   if (actuel <= 0) return null
+  const l = listeCharges(exo)
+  if (l) {
+    // Charges recopiées sur la pile : quelques charges plus haut, à un chiffre rond si possible.
+    const dessus = l.filter((v) => v > actuel)
+    if (!dessus.length) return null
+    const i = Math.min(PALIERS_PROPOSES - 1, dessus.length - 1)
+    return dessus.slice(i, i + PALIERS_PROPOSES).find((v) => v % 5 === 0) ?? dessus[i]
+  }
   let c = arrondi(actuel + PALIERS_PROPOSES * exo.pas)
   while (c % 5 !== 0 && c < actuel + 2 * PALIERS_PROPOSES * exo.pas) c = arrondi(c + exo.pas)
-  if (exo.chargeMax) c = Math.min(c, exo.chargeMax)
+  const max = chargeMaxDe(exo)
+  if (max) c = Math.min(c, max)
   return c > actuel ? c : null
 }
 
 /** Le plus petit cap possible : un palier (ou une rep) au-dessus de là où on en est. */
-export const capMin = (exo: Exercice, regle: RegleCap, actuel: number) => (regle.genre === 'reps' ? actuel + 1 : arrondi(actuel + exo.pas))
+export const capMin = (exo: Exercice, regle: RegleCap, actuel: number) => (regle.genre === 'reps' ? actuel + 1 : listeCharges(exo) ? chargeVoisine(exo, actuel, 1) : arrondi(actuel + exo.pas))
 
 export interface EtatCap {
   /** Où on en est, jamais sous le départ. */

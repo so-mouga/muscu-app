@@ -34,7 +34,8 @@ import { reposParDefaut } from '../lib/programme'
 import { alterneEncore, delier, echangerExos, estDansSuperset, groupeSuperset, prochainExoDeSeance, remplacerEnCours, reposApresSuperset, suivantDansGroupe } from '../lib/superset'
 import { phaseA } from '../lib/objectifs'
 import type { Exercice, ExoPlan, Objectif, Reglage, Seance, Serie } from '../types'
-import { chargeBaisse, consigne, FINISSEURS, typeFinisseur } from '../lib/finisseur'
+import { chargeBaisseExo } from '../lib/charges'
+import { consigne, FINISSEURS, typeFinisseur } from '../lib/finisseur'
 import { remplacesDe, textePlace } from '../lib/partageSeance'
 import { planParDefaut } from './Seances'
 import { confirmer } from '../components/Dialogues'
@@ -814,7 +815,7 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
   const consigneDe = (i: number) => {
     const tf = typeFinisseur(plans[i])
     const c = suggestions[i].charges[Math.min(nbFaites(plans[i].exoId), suggestions[i].charges.length - 1)]
-    return consigne(tf, tf === 'drop' && typeof c === 'number' && c > 0 ? chargeTexte(exos[i], chargeBaisse(c, exos[i].pas)) : undefined)
+    return consigne(tf, tf === 'drop' && typeof c === 'number' && c > 0 ? chargeTexte(exos[i], chargeBaisseExo(exos[i], c)) : undefined)
   }
   /** L'objectif fixé pour la série `n` : plus de reps que la dernière fois, à la même charge. Jamais en séance allégée. */
   const objectifSerie = (i: number, n: number) => {

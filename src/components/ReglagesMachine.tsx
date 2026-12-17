@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { modifierExercice } from '../db'
 import { kg } from '../lib/calc'
+import { lireCharges } from '../lib/charges'
 import { estPhotoPerso } from '../lib/dessins'
 import { photoReduite } from '../lib/image'
 import { useRetour } from '../lib/nav'
@@ -39,13 +40,19 @@ export function ContenuReglages({ exo }: { exo: Exercice }) {
   const [autreOuvert, setAutreOuvert] = useState(!PALIERS.includes(exo.pas))
   const [autre, setAutre] = useState(PALIERS.includes(exo.pas) ? '' : kg(exo.pas))
   const [max, setMax] = useState(texte(exo.chargeMax))
+  const avecListe = exo.mode === 'machine' || exo.mode === 'par_main'
+  const [liste, setListe] = useState((exo.charges ?? []).map(kg).join(' '))
+  const [listeOuverte, setListeOuverte] = useState(!!exo.charges?.length)
+  const lues = lireCharges(liste)
+  const parListe = avecListe && lues.length >= 2
   const [note, setNote] = useState(exo.notes ?? '')
   const [image, setImage] = useState(exo.image)
   const [chargement, setChargement] = useState(false)
 
   // Texte en cours de saisie : pris en compte à la fin (champ quitté ou fenêtre fermée).
-  const saisie = useRef({ max, note, autre, pas: exo.pas, chargeMax: exo.chargeMax, notes: exo.notes ?? '' })
+  const saisie = useRef({ max, note, autre, liste, pas: exo.pas, chargeMax: exo.chargeMax, charges: (exo.charges ?? []).join(' '), notes: exo.notes ?? '' })
   saisie.current.max = max
+  saisie.current.liste = liste
   saisie.current.note = note
   saisie.current.autre = autre
   const garderTextes = () => {
@@ -54,6 +61,13 @@ export function ContenuReglages({ exo }: { exo: Exercice }) {
     if (palier && palier !== s.pas) {
       s.pas = palier
       void modifierExercice(exo.id, { pas: palier })
+    }
+    // Les charges de la machine : au moins deux pour remplacer le palier ; une case vidée revient au palier.
+    const charges = lireCharges(s.liste)
+    const cle = charges.length >= 2 ? charges.join(' ') : ''
+    if (avecListe && cle !== s.charges && (charges.length >= 2 || charges.length === 0)) {
+      s.charges = cle
+      void modifierExercice(exo.id, { charges: cle ? charges : undefined })
     }
     const chargeMax = nombre(s.max)
     if (chargeMax !== s.chargeMax || s.note !== s.notes) {
@@ -91,14 +105,20 @@ export function ContenuReglages({ exo }: { exo: Exercice }) {
           <div className="faible petit">L’écart entre deux charges : boutons − et + et montée de charge.</div>
           <div className="chips">
             {PALIERS.map((v) => (
-              <button key={v} type="button" className={!autreOuvert && pas === v ? 'actif' : ''} onClick={() => (setAutreOuvert(false), setAutre(''), choisirPalier(v))}>
+              <button key={v} type="button" className={!parListe && !autreOuvert && pas === v ? 'actif' : ''} onClick={() => (setAutreOuvert(false), setAutre(''), choisirPalier(v))}>
                 {kg(v)} kg
               </button>
             ))}
-            <button type="button" className={autreOuvert ? 'actif' : ''} onClick={() => setAutreOuvert(true)}>
+            <button type="button" className={!parListe && autreOuvert ? 'actif' : ''} onClick={() => setAutreOuvert(true)}>
               Autre
             </button>
           </div>
+          {parListe && <div className="faible petit">Remplacé par les charges de ta machine, dessous.</div>}
+          {avecListe && !listeOuverte && (
+            <button type="button" className="lien-reglage" onClick={() => setListeOuverte(true)}>
+              + Les charges ne vont pas de {kg(pas)} en {kg(pas)} ? Tape-les
+            </button>
+          )}
           {autreOuvert && (
             <input
               inputMode="decimal"
@@ -112,7 +132,27 @@ export function ContenuReglages({ exo }: { exo: Exercice }) {
           )}
         </div>
       )}
-      {(exo.mode === 'machine' || exo.mode === 'par_main') && !exo.assistance && (
+      {avecListe && listeOuverte && (
+        <div className="reglage-machine">
+          <span className="petit">Charges de ta machine, facultatif</span>
+          <span className="faible petit">Recopie ce qui est écrit sur la pile, séparé par des espaces. Les boutons − et +, la montée de charge et la charge max suivent cette liste.</span>
+          <input inputMode="decimal" autoFocus={!liste} placeholder="2,5 5 10 15 20" aria-label="Charges de la machine, en kg" value={liste} onChange={(e) => setListe(e.target.value)} onBlur={garderTextes} />
+          {lues.length > 0 && (
+            <div className="charges-pile">
+              {lues.map((v) => (
+                <span key={v}>{kg(v)}</span>
+              ))}
+            </div>
+          )}
+          <span className="faible petit">
+            {lues.length >= 2 ? `${lues.length} charges · de ${kg(lues[0])} à ${kg(lues.at(-1)!)} kg${exo.assistance ? '' : ` · charge max ${kg(lues.at(-1)!)} kg`}` : lues.length === 1 ? 'Tape au moins deux charges.' : 'Aucune charge tapée : le palier compte.'}
+          </span>
+          <button type="button" className="lien-reglage" onClick={() => (setListe(''), saisie.current.liste = '', setListeOuverte(false), garderTextes())}>
+            Effacer, revenir au palier
+          </button>
+        </div>
+      )}
+      {(exo.mode === 'machine' || exo.mode === 'par_main') && !exo.assistance && !parListe && (
         <label className="reglage-machine">
           <span className="petit">Charge maximale, facultatif</span>
           <span className="faible petit">Le haut de la pile, ou tes haltères les plus lourds. L’appli ne propose pas de monter au-delà.</span>

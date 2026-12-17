@@ -1,6 +1,7 @@
 import { dureeEchauffement, echauffementDe } from '../data/echauffements'
 import { EXERCICES, MUSCLES } from '../data/exercices'
 import { dureeCircuits } from './circuits'
+import { chargeProche, premiereCharge } from './charges'
 import type { Exercice, ExoPlan, Muscle, Programme, Seance, SeanceModele, Serie } from '../types'
 
 export const RIR: Record<number, string> = {
@@ -368,8 +369,8 @@ export function chauffeDuJour(exo: Exercice, c: string, chargeDuJour: number | n
   const p = lirePourcentChauffe(c)
   if (p) {
     if (!chargeDuJour || chargeDuJour <= 0) return p
-    const arrondie = Math.round(((chargeDuJour * p.pct) / 100) / exo.pas) * exo.pas
-    return { charge: Math.round(Math.max(exo.barre ?? exo.pas, arrondie) * 100) / 100, reps: p.reps }
+    const arrondie = chargeProche(exo, (chargeDuJour * p.pct) / 100)
+    return { charge: Math.round(Math.max(exo.barre ?? premiereCharge(exo), arrondie) * 100) / 100, reps: p.reps }
   }
   return lireChauffe(c)
 }

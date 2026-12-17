@@ -6,6 +6,7 @@ import { videoDe } from '../data/videos'
 import { LecteurVideo } from './Video'
 import { useRetour } from '../lib/nav'
 import { kg } from '../lib/calc'
+import { listeCharges } from '../lib/charges'
 import type { Exercice } from '../types'
 import { nomMuscle } from './ChoixExo'
 import IconeMuscle from './IconeMuscle'
@@ -42,9 +43,11 @@ export function Consignes({ exo }: { exo: Exercice }) {
 export const resumeReglages = (exo: Exercice) =>
   exo.mode === 'elastique'
     ? 'Note et photo'
-    : exo.mode === 'poids_corps' || exo.assistance
-      ? `Palier ${kg(exo.pas)} kg`
-      : `Palier ${kg(exo.pas)} kg · charge max : ${exo.chargeMax !== undefined ? `${kg(exo.chargeMax)} kg` : 'pas réglée'}`
+    : listeCharges(exo)
+      ? `Charges : ${kg(listeCharges(exo)![0])} à ${kg(listeCharges(exo)!.at(-1)!)} kg`
+      : exo.mode === 'poids_corps' || exo.assistance
+        ? `Palier ${kg(exo.pas)} kg`
+        : `Palier ${kg(exo.pas)} kg · charge max : ${exo.chargeMax !== undefined ? `${kg(exo.chargeMax)} kg` : 'pas réglée'}`
 
 /** Il y a quelque chose à lire sur cet exercice (un exercice créé peut n'avoir ni consignes, ni note, ni photo). */
 export const aDesInfos = (exo: Exercice) => !!(consigne(exo.id) || exo.notes || exo.image)

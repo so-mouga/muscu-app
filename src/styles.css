@@ -8232,3 +8232,26 @@ button.jour-pas {
   height: min(58vh, 520px);
   margin: 0 auto;
 }
+/* Réglages de la machine : les charges recopiées sur la pile, en pastilles pour vérifier d'un coup d'œil. */
+.charges-pile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1);
+}
+.charges-pile span {
+  background: var(--controle);
+  border-radius: 999px;
+  padding: var(--e1) var(--e2);
+  font-size: var(--t-petit);
+  font-variant-numeric: tabular-nums;
+}
+.lien-reglage {
+  align-self: flex-start;
+  color: var(--texte-2);
+  font-size: var(--t-petit);
+  padding: var(--e2) 0;
+  min-height: var(--cible);
+  background: none;
+  border: 0;
+  text-align: left;
+}

@@ -207,7 +207,7 @@ export function Detail({
           <div className="modal modal-colonne" onClick={(e) => e.stopPropagation()}>
             <h2 className="modal-tete">{titreReglages(exo)}</h2>
             <div className="modal-defile pile">
-              <ContenuReglages key={`${exo.id}:${exo.pas}:${exo.chargeMax}`} exo={exo} />
+              <ContenuReglages key={`${exo.id}:${exo.pas}:${exo.chargeMax}:${exo.charges?.join(' ')}`} exo={exo} />
               <h3>Remplaçants</h3>
               <div className="faible">Quand la machine est prise. Les exercices reliés sont proposés en premier ; chacun garde sa propre progression.</div>
               {equivalents.map((e) => (

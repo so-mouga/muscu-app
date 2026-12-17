@@ -2,8 +2,9 @@ import { Check, ChevronRight, Info, Lightbulb, Pencil, Sparkles, Timer, Triangle
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { db, uid } from '../db'
-import { chargeDecalee, chargeTexte, enTemps, fourchette, kg, RIR } from '../lib/calc'
-import { chargeBaisse, consigne, FINISSEURS, typeFinisseur, ZONES } from '../lib/finisseur'
+import { chargeTexte, enTemps, fourchette, kg, RIR } from '../lib/calc'
+import { chargeBaisseExo, chargeVoisine, listeCharges } from '../lib/charges'
+import { consigne, FINISSEURS, typeFinisseur, ZONES } from '../lib/finisseur'
 import { useRetour } from '../lib/nav'
 import ChronoTenue from './ChronoTenue'
 import { PuceDisques } from './CalculateurDisques'
@@ -259,7 +260,7 @@ export function Editeur({ seance, plan, exo, sugg, index, total, faites, edition
 
   const ouvrirPanneau = () => {
     // Drop set : ~25 % de moins, arrondi au pas ; rest-pause : même charge, deux mini-séries.
-    if (tf === 'drop') setSuite([{ charge: chargeBaisse(charge, exo.pas), reps: 6 }])
+    if (tf === 'drop') setSuite([{ charge: chargeBaisseExo(exo, charge), reps: 6 }])
     if (tf === 'rest_pause') setSuite([{ charge, reps: 4 }, { charge, reps: 2 }])
     setPanneau(true)
   }
@@ -291,12 +292,12 @@ export function Editeur({ seance, plan, exo, sugg, index, total, faites, edition
               <div className={compact && tf === 'drop' ? 'steppers-duo' : 'pile'}>
                 {tf === 'drop' && (
                   <div className="stepper">
-                    <button onClick={() => majSuite(k, 'charge', x.charge - pas)}>−</button>
+                    <button onClick={() => majSuite(k, 'charge', chargeVoisine(exo, x.charge, -1))}>−</button>
                     <div className="valeur">
                       <strong>{kg(x.charge)}</strong>
                       <span className="unite">{unite}</span>
                     </div>
-                    <button onClick={() => majSuite(k, 'charge', x.charge + pas)}>+</button>
+                    <button onClick={() => majSuite(k, 'charge', chargeVoisine(exo, x.charge, 1))}>+</button>
                   </div>
                 )}
                 <div className="stepper">
@@ -335,7 +336,7 @@ export function Editeur({ seance, plan, exo, sugg, index, total, faites, edition
     </div>
   ) : (
     <div className="stepper">
-      <button onClick={() => !aRegler && (setCharge(chargeDecalee(exo, charge, -pas)), setChargeTxt(null))}>−</button>
+      <button onClick={() => !aRegler && (setCharge(chargeVoisine(exo, charge, -1)), setChargeTxt(null))}>−</button>
       <div className="valeur">
         <input
           inputMode="decimal"
@@ -355,12 +356,12 @@ export function Editeur({ seance, plan, exo, sugg, index, total, faites, edition
           <span className="unite">{compact && exo.mode === 'poids_corps' ? 'kg de lest' : unite}</span>
         ) : (
           // Le palier se corrige devant la machine : c'est là qu'on le connaît.
-          <button type="button" className="unite unite-palier" onClick={() => setReglerPalier(!reglerPalier)} aria-label={`Palier de la machine : ${kg(pas)} kg, modifier`}>
-            {unite} · ±{kg(pas)} <Pencil size={12} />
+          <button type="button" className="unite unite-palier" onClick={() => setReglerPalier(!reglerPalier)} aria-label={listeCharges(exo) ? 'Charges de la machine, modifier' : `Palier de la machine : ${kg(pas)} kg, modifier`}>
+            {unite} · {listeCharges(exo) ? 'pile' : `±${kg(pas)}`} <Pencil size={12} />
           </button>
         )}
       </div>
-      <button onClick={() => (setCharge(chargeDecalee(exo, charge, pas)), setChargeTxt(null), setARegler(false))}>+</button>
+      <button onClick={() => (setCharge(chargeVoisine(exo, charge, 1)), setChargeTxt(null), setARegler(false))}>+</button>
     </div>
   )
   const stepperReps = (
@@ -433,7 +434,7 @@ export function Editeur({ seance, plan, exo, sugg, index, total, faites, edition
           <strong>
             <Sparkles size={14} className="ico-texte" /> Finisseur · {info.nom}.
           </strong>{' '}
-          {consigne(tf, tf === 'drop' && charge > 0 ? chargeTexte(exo, chargeBaisse(charge, exo.pas)) : undefined)}
+          {consigne(tf, tf === 'drop' && charge > 0 ? chargeTexte(exo, chargeBaisseExo(exo, charge)) : undefined)}
           {tf !== 'echec' && ' Tu notes la suite après.'}
         </div>
       )}

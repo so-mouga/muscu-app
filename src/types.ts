@@ -31,6 +31,11 @@ export interface Exercice {
   assistance?: boolean
   /** Charge maximale disponible (haltères fixes à la maison). */
   chargeMax?: number
+  /**
+   * Les charges de la machine, recopiées sur la pile (« 2,5 5 10 15 … 35 »), triées. Facultatif : quand elles sont là,
+   * elles remplacent le palier (− / +, montée de charge, échauffements, allégé) et la dernière est la charge max.
+   */
+  charges?: number[]
   /** Calculateur de disques sous la charge : poids de la barre en kg (0 = disques seuls). Absent : pas de calculateur. */
   barre?: number
   suivreE1rm: boolean
