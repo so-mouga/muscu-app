@@ -27,6 +27,7 @@ export const VIDEOS: Record<string, VideoExo> = {
   curl_pupitre: { youtube: 'uKFasGZJGb8', auteur: 'Sergio Alonso Perez', short: true },
   crunch_poulie: { youtube: 'Rbv92fjUPsE', auteur: 'Priscilla_bc', short: true },
   hip_thrust_smith: { youtube: 'lc7GoD71GvQ', auteur: 'Whatever Fit', short: true },
+  fentes_arriere_halteres: { youtube: 'vyKrTsiInQo', auteur: 'Jorge Urieta Personal Trainer', short: true },
   goblet_squat: { youtube: 'pSnkNE2TOSQ', auteur: 'Marina Borreguero', short: true },
   triceps_un_bras: { youtube: 'lwgEIUATWhg', auteur: 'Valentínfitnesscoach', short: true },
   crunch_machine: { youtube: 'l98-SYsMO0s', auteur: 'Alex Moreno Trainer', short: true },
