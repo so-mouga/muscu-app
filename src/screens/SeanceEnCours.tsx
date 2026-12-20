@@ -396,6 +396,7 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
   // 11 nov. 2026) : les lignes se resserrent (`serre`). On retient la place gagnée, pour revenir en arrière dès qu'il y
   // a de nouveau la place.
   const gainSerre = useRef(0)
+  const gainBandeau = useRef(0)
   useLayoutEffect(() => {
     const el = ecranFocus.current
     if (!el) return
@@ -404,11 +405,18 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
       const enfants = [...el.children] as HTMLElement[]
       return Math.max(0, ...enfants.map((c) => c.offsetTop + c.offsetHeight)) + parseFloat(getComputedStyle(el).paddingBottom) - el.clientHeight
     }
-    if (el.classList.contains('serre') && deborde() + gainSerre.current <= 0) el.classList.remove('serre')
+    if (el.classList.contains('sans-bandeau') && deborde() + gainBandeau.current <= 0) el.classList.remove('sans-bandeau')
+    if (!el.classList.contains('sans-bandeau') && el.classList.contains('serre') && deborde() + gainSerre.current <= 0) el.classList.remove('serre')
     if (deborde() > 0 && !el.classList.contains('serre')) {
       const avant = deborde()
       el.classList.add('serre')
       gainSerre.current = avant - deborde()
+    }
+    // Toujours trop haut (nom et note sur deux lignes, 20 déc. 2026) : le grand dessin devient une vignette à côté du nom.
+    if (deborde() > 0 && el.classList.contains('serre') && !el.classList.contains('sans-bandeau') && el.querySelector('.saisie-focus .dessin.large')) {
+      const avant = deborde()
+      el.classList.add('sans-bandeau')
+      gainBandeau.current = avant - deborde()
     }
     // 1 px de marge : sur le S25 les hauteurs ont des décimales (689,67 px), et un arrondi ne doit pas rendre l'écran défilable.
     el.classList.toggle('tient', deborde() <= 1)
@@ -1143,7 +1151,7 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
                 {enSuperset && <div className="superset-badge-saisie">{enteteSuperset(enCours)}</div>}
                 <div className="ligne entre" style={{ alignItems: 'flex-start' }}>
                   {/* Une fois l'exercice commencé, le dessin reste à portée, en petit. */}
-                  {(exo.image || videoDe(exo.id)) && n > 0 && <Dessin image={exo.image} taille={40} onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
+                  {(exo.image || videoDe(exo.id)) && <span className={n > 0 ? undefined : 'vignette-repli'}><Dessin image={exo.image} taille={40} onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} /></span>}
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <h2>{exo.nom}</h2>
                     {enSuperset && ensuiteSuperset(enCours)}

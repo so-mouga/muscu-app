@@ -8082,6 +8082,16 @@ button.jour-pas {
 .focus.serre .saisie-focus .dessin.large {
   height: 76px;
 }
+/* Toujours trop haut une fois serré : le bandeau cède sa place à la vignette (et son ▶) à côté du nom. */
+.vignette-repli {
+  display: none;
+}
+.focus.sans-bandeau .vignette-repli {
+  display: contents;
+}
+.focus.sans-bandeau .saisie-focus .dessin.large {
+  display: none;
+}
 
 /* « Programmes tout prêts » en bas de « Choisir une séance » (maquette autre-seance-tout-prets.html, 17 nov. 2026). */
 .choix-prets {
