@@ -923,7 +923,7 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
           )}
           <div className="ligne entre">
             {/* On change de machine : son dessin, pour la repérer pendant le repos. */}
-            {exo.image && exoFini && <Dessin image={exo.image} taille={56} onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
+            {(exo.image || videoDe(exo.id)) && exoFini && <Dessin image={exo.image} taille={56} onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
             <h2 style={{ flex: 1 }}>{exo.nom}</h2>
             <BoutonInfos onClick={() => setInfos(exo.id)} />
           </div>
@@ -1143,7 +1143,7 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
                 {enSuperset && <div className="superset-badge-saisie">{enteteSuperset(enCours)}</div>}
                 <div className="ligne entre" style={{ alignItems: 'flex-start' }}>
                   {/* Une fois l'exercice commencé, le dessin reste à portée, en petit. */}
-                  {exo.image && n > 0 && <Dessin image={exo.image} taille={40} onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
+                  {(exo.image || videoDe(exo.id)) && n > 0 && <Dessin image={exo.image} taille={40} onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <h2>{exo.nom}</h2>
                     {enSuperset && ensuiteSuperset(enCours)}
@@ -1151,7 +1151,7 @@ export default function SeanceEnCours({ seance, catalogue }: { seance: Seance; c
                   <BoutonInfos onClick={() => setInfos(exo.id)} />
                 </div>
                 {/* Avant la première série : le dessin en grand, pour reconnaître la machine et le mouvement. */}
-                {exo.image && n === 0 && <Dessin image={exo.image} large onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
+                {(exo.image || videoDe(exo.id)) && n === 0 && <Dessin image={exo.image} large onClick={() => setDessinDe(exo.id)} video={!!videoDe(exo.id)} />}
                 <LigneSeries
                   avant={
                     !chauffes.length ? undefined : restantesChauffe === 0 ? (

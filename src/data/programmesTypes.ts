@@ -111,36 +111,36 @@ export const PROGRAMMES_TYPES: ProgrammeType[] = [
       ]),
     ],
   },
-  // Le programme d'une personne (Blanca, revu avec elle le 9 déc. 2026 : 50 min, mardi et jeudi, pas de cardio car elle fait
-  // du padel deux fois par semaine et marche ; priorités : le dos, les bras, perdre du gras ; seule à la salle ; matériel vu sur ses photos : presse, station à poulies, haltères, bancs, curl guidé, machine à abdos).
+  // Le programme d'une personne (Blanca : 50 min, mardi et jeudi, pas de cardio car elle fait du padel deux fois par semaine et marche).
+  // Version 2 du 20 déc. 2026, écrite par l'utilisateur ; nouveaux identifiants : qui a pris la première garde sa copie et voit celle-ci dans la liste.
   // Livré tant que l'appli reste dans la famille : à retirer ou à refaire avant le Play Store, comme Recompo. Jamais proposé d'office.
   {
-    id: 'blanca',
-    nom: 'Blanca, 2 jours',
+    id: 'blanca_v2',
+    nom: 'Blanca, 2 jours (v2)',
     pour: '2 séances par semaine · environ 50 min',
-    description: 'Le dos dans les deux séances, les bras et tout le corps, aux poulies, aux haltères et à la presse. Sans cardio : le padel et la marche s’en chargent.',
+    description: 'Jambes, fessiers et dos dans les deux séances, puis les épaules et les bras. Sans cardio : le padel et la marche s’en chargent.',
     sansCycle: true,
     seances: [
       {
-        ...seance('bl_a', 'Blanca A', '', 2, [
+        ...seance('bl2_a', 'Blanca A', '', 2, [
           exo('presse', 90, s(3, 10, 15, 7)),
+          exo('hip_thrust_smith', 90, s(3, 10, 15, 7)),
           exo('tirage_large', 90, s(3, 10, 15, 7)),
-          exo('tirage_horizontal', 90, s(3, 10, 15, 7)),
-          exo('dev_incline_halteres', 90, s(3, 10, 15, 7)),
-          exo('elevation_laterale_halteres', 60, s(2, 12, 15, 7)),
-          exo('extension_corde', 60, s(2, 12, 15, 7)),
+          { ...exo('dev_incline_halteres', 90, s(3, 10, 15, 7)), note: 'Paumes face à face, banc peu incliné.' },
+          { ...exo('elevation_laterale_halteres', 60, s(2, 12, 15, 7)), note: 'Charge légère, pas plus haut que les épaules.' },
           exo('gainage', 45, s(3, 30, 30, 7)),
         ]),
         echauffement: ['mobilite_generale', 'chat_vache', 'bras_jambe', 'hanches_fente'],
       },
       {
-        ...seance('bl_b', 'Blanca B', '', 4, [
+        ...seance('bl2_b', 'Blanca B', '', 4, [
           { ...exo('rdl_halteres', 90, s(3, 10, 12, 7)), note: 'Haltères légers, dos droit. Demande au coach de te montrer le geste la première fois.' },
+          exo('goblet_squat', 90, s(3, 10, 12, 7)),
+          { ...exo('fentes_arriere_halteres', 90, s(3, 10, 12, 7)), note: 'Reps par jambe : toutes d’un côté, puis l’autre.' },
           exo('tirage_horizontal', 90, s(3, 10, 15, 7)),
-          exo('tirage_large', 90, s(3, 10, 15, 7)),
           exo('face_pull', 60, s(2, 12, 15, 7)),
-          { ...exo('curl_pupitre', 60, s(2, 10, 15, 7)), note: 'À la machine guidée.' },
-          exo('extension_corde', 60, s(2, 12, 15, 7)),
+          { ...exo('curl_pupitre', 0, s(2, 12, 15, 7)), note: 'À la machine guidée.', enchaine: true },
+          { ...exo('triceps_un_bras', 60, s(2, 12, 15, 7)), note: 'Un bras après l’autre, coude collé, charge légère.' },
           exo('crunch_machine', 60, s(2, 12, 15, 7)),
         ]),
         echauffement: ['mobilite_generale', 'chat_vache', 'bras_jambe', 'hanches_fente'],

@@ -84,6 +84,7 @@ const C: Record<string, Brut> = {
   squat_smith: ['Sous la barre guidée, pieds un peu devant', ['Descends en gardant le dos droit', 'Jusqu’à cuisses parallèles', 'Pousse dans les talons'], ['Pieds trop en arrière', 'Genoux qui rentrent']],
   hack_squat: ['Dos contre le dossier, épaules sous les appuis', ['Descends profond', 'Genoux dans l’axe des pieds', 'Pousse sans verrouiller'], ['Talons qui décollent', 'Bassin qui se décolle']],
   goblet_squat: ['Debout, haltère tenu contre la poitrine', ['Descends entre les jambes', 'Coudes à l’intérieur des genoux', 'Remonte buste droit'], ['Talons qui décollent', 'Dos arrondi']],
+  fentes_arriere_halteres: ['Debout, haltères en main', ['Grand pas en arrière', 'Descends le genou arrière vers le sol', 'Reviens en poussant sur le talon de la jambe avant'], ['Genou avant qui rentre', 'Buste qui tombe en avant']],
   fentes_halteres: ['Debout, haltères en main', ['Grand pas en avant', 'Descends le genou arrière vers le sol', 'Reviens en poussant sur la jambe avant'], ['Genou avant qui rentre', 'Pas trop court']],
   // Ischios
   rdl: ['Debout, charge devant les cuisses', ['Genoux légèrement fléchis', 'Recule les hanches, dos plat', 'Remonte en poussant les hanches vers l’avant'], ['Dos arrondi', 'Plier les genoux comme un squat']],
@@ -93,6 +94,7 @@ const C: Record<string, Brut> = {
   curl_jambe_allonge: ['Allongé sur le ventre, rouleau au-dessus des talons', ['Ramène les talons vers les fesses', 'Hanches collées au banc', 'Redescends lentement'], ['Bassin qui se décolle', 'À-coups']],
   // Fessiers
   hip_thrust_barre: ['Haut du dos sur un banc, barre sur les hanches', ['Pieds à plat, tibias verticaux en haut', 'Monte les hanches en serrant les fessiers', 'Redescends contrôlé'], ['Cambrer le bas du dos', 'Pieds trop loin']],
+  hip_thrust_smith: ['Haut du dos sur un banc, barre guidée sur les hanches avec une mousse', ['Pieds à plat, tibias verticaux en haut', 'Monte les hanches en serrant les fessiers', 'Redescends contrôlé'], ['Cambrer le bas du dos', 'Pieds trop loin']],
   hip_thrust_machine: ['Haut du dos contre l’appui, ceinture sur les hanches', ['Monte les hanches', 'Serre les fessiers en haut', 'Redescends lentement'], ['Cambrer', 'Pousser avec les pointes de pieds']],
   pont_fessier: ['Allongé sur le dos, genoux fléchis', ['Monte les hanches', 'Serre les fessiers une seconde', 'Redescends lentement'], ['Cambrer le bas du dos', 'Pousser sur les orteils']],
   kickback_poulie: ['Face à la poulie basse, sangle à la cheville', ['Buste légèrement penché', 'Pousse la jambe vers l’arrière', 'Reviens lentement'], ['Cambrer', 'Balancer la jambe']],

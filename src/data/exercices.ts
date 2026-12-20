@@ -111,6 +111,7 @@ const liste: Exercice[] = [
   exo({ id: 'squat_smith', nom: 'Squat Smith', muscle: 'quadriceps', secondaires: sec(['fessiers', 0.5]), type: 'compose', mode: 'machine', barre: 10 }),
   exo({ id: 'hack_squat', nom: 'Hack squat', muscle: 'quadriceps', secondaires: sec(['fessiers', 0.5]), type: 'compose', mode: 'machine' }),
   exo({ id: 'goblet_squat', nom: 'Goblet squat', muscle: 'quadriceps', secondaires: sec(['fessiers', 0.5]), type: 'compose', mode: 'par_main', suivreE1rm: false, notes: 'Charge = l’haltère tenu contre la poitrine.' }),
+  exo({ id: 'fentes_arriere_halteres', nom: 'Fentes arrière haltères', muscle: 'quadriceps', secondaires: sec(['fessiers', 0.5]), type: 'compose', mode: 'par_main', suivreE1rm: false }),
   exo({ id: 'fentes_halteres', nom: 'Fentes avant haltères', muscle: 'quadriceps', secondaires: sec(['fessiers', 0.5]), type: 'compose', mode: 'par_main', suivreE1rm: false }),
 
   // --- Ischios ---
@@ -118,6 +119,7 @@ const liste: Exercice[] = [
 
   // --- Fessiers ---
   exo({ id: 'hip_thrust_barre', nom: 'Hip thrust barre', muscle: 'fessiers', secondaires: sec(['ischios', 0.5]), type: 'compose', mode: 'machine', barre: 20 }),
+  exo({ id: 'hip_thrust_smith', nom: 'Hip thrust Smith', muscle: 'fessiers', secondaires: sec(['ischios', 0.5]), type: 'compose', mode: 'machine', barre: 10 }),
   exo({ id: 'hip_thrust_machine', nom: 'Hip thrust machine', muscle: 'fessiers', secondaires: sec(['ischios', 0.5]), type: 'compose', mode: 'machine' }),
   exo({ id: 'pont_fessier', nom: 'Pont fessier', muscle: 'fessiers', type: 'isolation', mode: 'poids_corps' }),
   exo({ id: 'kickback_poulie', nom: 'Kickback fessier poulie', muscle: 'fessiers', type: 'isolation', mode: 'machine' }),

@@ -8153,6 +8153,12 @@ button.jour-pas {
   font-size: var(--t-petit);
   font-weight: 500;
 }
+.video-seule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+}
 .dessin-lecture {
   flex: none;
   display: grid;

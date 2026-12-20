@@ -18,7 +18,7 @@ export const VIDEOS: Record<string, VideoExo> = {
   presse: { youtube: 'cMK4Q-aQJxY', auteur: 'Priscilla_bc', short: true },
   tirage_large: { youtube: '-MS6Z88wv5I', auteur: 'Priscilla_bc', short: true },
   tirage_horizontal: { youtube: 'IoYs1QwBN_Q', auteur: 'Priscilla_bc', short: true },
-  dev_incline_halteres: { youtube: 'rkhZVQcfi3s', auteur: 'Tavo Trainer', short: true },
+  dev_incline_halteres: { youtube: 'j9VM-UbJpao', auteur: 'Natalie Nourish & Lift', short: true },
   elevation_laterale_halteres: { youtube: 'dd9xo-_ahCg', auteur: 'Priscilla_bc', short: true },
   extension_corde: { youtube: 'c8Ewj6sLuSs', auteur: 'Priscilla_bc', short: true },
   gainage: { youtube: 'OY1Arkll11Q', auteur: 'Cris Provecho', short: true },
@@ -26,6 +26,9 @@ export const VIDEOS: Record<string, VideoExo> = {
   face_pull: { youtube: '_xhDHyd7gv0', auteur: 'Priscilla_bc', short: true },
   curl_pupitre: { youtube: 'uKFasGZJGb8', auteur: 'Sergio Alonso Perez', short: true },
   crunch_poulie: { youtube: 'Rbv92fjUPsE', auteur: 'Priscilla_bc', short: true },
+  hip_thrust_smith: { youtube: 'lc7GoD71GvQ', auteur: 'Whatever Fit', short: true },
+  goblet_squat: { youtube: 'pSnkNE2TOSQ', auteur: 'Marina Borreguero', short: true },
+  triceps_un_bras: { youtube: 'lwgEIUATWhg', auteur: 'Valentínfitnesscoach', short: true },
   crunch_machine: { youtube: 'l98-SYsMO0s', auteur: 'Alex Moreno Trainer', short: true },
 }
 
