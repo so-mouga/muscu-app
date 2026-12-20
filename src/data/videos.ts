@@ -31,6 +31,7 @@ export const VIDEOS: Record<string, VideoExo> = {
   goblet_squat: { youtube: 'pSnkNE2TOSQ', auteur: 'Marina Borreguero', short: true },
   triceps_un_bras: { youtube: 'lwgEIUATWhg', auteur: 'Valentínfitnesscoach', short: true },
   // Programme de l'utilisateur (20 déc. 2026), regardées par Gemini. La presse garde celle de Blanca (horizontale), par choix de l'utilisateur.
+  butterfly: { youtube: 'OEFE0zNYNVo', auteur: 'FitZone UK', short: true },
   smith_incline: { youtube: '8fCmBGqauKA', auteur: 'SBM-coaching', short: true },
   elevation_poulie: { youtube: 'jvurcO6eP9g', auteur: 'ACN Coach sportif', short: true },
   curl_jambe_allonge: { youtube: '4ag0D5P-fyQ', auteur: 'CorsicaGym', short: true },
