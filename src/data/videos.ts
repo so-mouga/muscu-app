@@ -30,6 +30,15 @@ export const VIDEOS: Record<string, VideoExo> = {
   fentes_arriere_halteres: { youtube: 'vyKrTsiInQo', auteur: 'Jorge Urieta Personal Trainer', short: true },
   goblet_squat: { youtube: 'pSnkNE2TOSQ', auteur: 'Marina Borreguero', short: true },
   triceps_un_bras: { youtube: 'lwgEIUATWhg', auteur: 'Valentínfitnesscoach', short: true },
+  // Programme de l'utilisateur (20 déc. 2026), regardées par Gemini. La presse garde celle de Blanca (horizontale), par choix de l'utilisateur.
+  incline_machine: { youtube: 'e_AVttfl4j8', auteur: 'ACN Coach sportif', short: true },
+  bras_tendus: { youtube: 'E56eLWKDtBA', auteur: 'Vargas Orane', short: true },
+  elevation_machine: { youtube: 'KDAayn6SQKA', auteur: 'FITBROTHERS', short: true },
+  curl_araignee: { youtube: 'AIzuEbv1Wak', auteur: 'Antony Tommasino', short: true },
+  tirage_vertical_v: { youtube: 'HFz669McI-o', auteur: 'Nattraining', short: true },
+  dips_machine: { youtube: '4JZfrrqz6iw', auteur: 'Lyfta', short: true },
+  triceps_tete: { youtube: '1Y6uIOnIY88', auteur: 'GymAdapt AI', short: true },
+  curl_marteau: { youtube: 'vf5OO9uqs0g', auteur: 'Kev Dyz', short: true },
   crunch_machine: { youtube: 'l98-SYsMO0s', auteur: 'Alex Moreno Trainer', short: true },
 }
 
