@@ -31,6 +31,13 @@ export const VIDEOS: Record<string, VideoExo> = {
   goblet_squat: { youtube: 'pSnkNE2TOSQ', auteur: 'Marina Borreguero', short: true },
   triceps_un_bras: { youtube: 'lwgEIUATWhg', auteur: 'Valentínfitnesscoach', short: true },
   // Programme de l'utilisateur (20 déc. 2026), regardées par Gemini. La presse garde celle de Blanca (horizontale), par choix de l'utilisateur.
+  smith_incline: { youtube: '8fCmBGqauKA', auteur: 'SBM-coaching', short: true },
+  elevation_poulie: { youtube: 'jvurcO6eP9g', auteur: 'ACN Coach sportif', short: true },
+  curl_jambe_allonge: { youtube: '4ag0D5P-fyQ', auteur: 'CorsicaGym', short: true },
+  rdl: { youtube: 'g5u75sgpn04', auteur: 'Sennergy Health Training', short: true },
+  extension_jambes: { youtube: 't8--Y-pjTmg', auteur: 'Arbour Athletics', short: true },
+  tractions: { youtube: 't1QcsNNVUOY', auteur: 'PMAx Performance', short: true },
+  super_row: { youtube: 'BinxVXhDwv4', auteur: 'Vargas Orane', short: true },
   incline_machine: { youtube: 'e_AVttfl4j8', auteur: 'ACN Coach sportif', short: true },
   bras_tendus: { youtube: 'E56eLWKDtBA', auteur: 'Vargas Orane', short: true },
   elevation_machine: { youtube: 'KDAayn6SQKA', auteur: 'FITBROTHERS', short: true },
